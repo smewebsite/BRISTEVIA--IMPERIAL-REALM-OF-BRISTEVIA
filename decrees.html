@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Royal Decrees and Laws | Imperial Realm of Bristevia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--royal:#2148b0;--deep:#102a78;--night:#0b1d52;--gold:#e3bd45;--cream:#fff6d6}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--royal);color:var(--cream);font:500 20px/1.65 "Cormorant Garamond",serif;padding-bottom:90px}
+h1,h2,.btn{font-family:Cinzel,serif}
+.hero{position:relative;overflow:hidden;min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px}
+#flag span{position:absolute;top:-24px;bottom:-24px;background:url("bristevia-flag.jpg") no-repeat;animation:wave 4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:translateY(var(--a)) scaleX(1.08);filter:brightness(1.1)}50%{transform:translateY(calc(var(--a)*-1)) scaleX(1.08);filter:brightness(.75)}}
+.shade{position:absolute;inset:0;background:#05124680}
+.hero i{position:absolute;bottom:0;width:5px;height:5px;border-radius:50%;background:#ffedac;box-shadow:0 0 10px 3px var(--gold);opacity:0;animation:rise linear infinite}
+@keyframes rise{20%,80%{opacity:.85}to{transform:translateY(-60vh)}}
+.hero h1,.hero p{position:relative;text-shadow:0 2px 8px #000,0 0 18px #000}
+h1{font-size:clamp(34px,7vw,70px);line-height:1.15}
+.bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px;background:var(--night);border-block:1px solid var(--gold)}
+.btn{background:var(--deep);color:var(--cream);border:1px solid var(--gold);border-radius:20px;padding:8px 14px;font-size:14px;text-decoration:none;cursor:pointer}
+#q{flex:1;min-width:140px;max-width:520px;padding:9px 16px;border-radius:20px;border:1px solid var(--gold);background:var(--deep);color:#fff;font:inherit}
+.seal{width:40px;height:40px;border:2px double var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);animation:spin 20s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#count{font-size:15px;min-width:64px;text-align:center}
+main{max-width:900px;margin:auto;padding:30px 16px}
+#portals{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-bottom:35px}
+#portals a{display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:100px;padding:10px;border:1px solid var(--gold);border-top-width:3px;background:linear-gradient(145deg,#2449a8,var(--night));color:var(--cream);text-decoration:none;font-size:16px;line-height:1.3;transition:.3s}
+#portals a:hover{transform:translateY(-5px);box-shadow:0 0 22px #e3bd4588}
+#portals b{font:700 14px Cinzel,serif;color:var(--gold)}
+article{scroll-margin-top:130px;background:var(--deep);border:1px solid #e3bd4570;padding:24px 18px;margin-bottom:22px}
+h2{color:var(--gold);font-size:22px;text-align:center;margin-bottom:16px}
+article p{margin-bottom:12px;scroll-margin-top:150px}
+p.head{font-weight:700;color:var(--gold)}
+mark{background:#ffe27a;color:#111;scroll-margin-top:160px}
+mark.now{background:#ff9d2e;outline:2px solid #fff}
+#top{position:fixed;right:12px;bottom:12px;width:46px;height:46px;border-radius:50%;z-index:30;visibility:hidden}
+#top.show{visibility:visible}
+#clock{position:fixed;left:12px;bottom:12px;z-index:30;font-size:14px;line-height:1.3;border-radius:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="hero">
+ <div id="flag"></div><div class="shade"></div>
+ <h1>ROYAL DECREES AND LAWS</h1>
+ <p>Imperial Realm of Bristevia, 2026</p>
+</div>
+<div class="bar">
+ <a class="btn" href="index.html">⚜ Home</a>
+ <span class="seal">⚜</span>
+ <input type="search" id="q" placeholder="Search all laws..." aria-label="Search all laws">
+ <button class="btn" id="prev" aria-label="Previous match">▲</button>
+ <button class="btn" id="next" aria-label="Next match">▼</button>
+ <span id="count"></span>
+</div>
+<main>
+ <nav id="portals"></nav>
+ <div id="text"></div>
+</main>
+<div class="btn" id="clock"></div>
+<button class="btn" id="top" aria-label="Back to top">↑</button>
+
+<!-- =====================================================
+ HOW TO ADD A LAW
+ 1. Replace PASTE HERE with the exact text of that law.
+ 2. New law: copy one whole <pre> ... </pre> block, put it at the end,
+    then change data-no, data-title and data-status.
+ The portals and search update by themselves.
+====================================================== -->
+<pre class="law" hidden data-no="Sovereign Act No. 001" data-title="Territorial Organization and Administrative Boundaries Act" data-status="">
+PASTE HERE
+</pre>
+
+<pre class="law" hidden data-no="Sovereign Act No. 002" data-title="Jeasur Municipal Conversion Act" data-status="Declared void, S.T. Case No. 2026-002">
+PASTE HERE
+</pre>
+
+<pre class="law" hidden data-no="Sovereign Act No. 003" data-title="Supplementary Law Reception and Application Act" data-status="">
+PASTE HERE
+</pre>
+
+<pre class="law" hidden data-no="Sovereign Act No. 004" data-title="Imperial Penal Code" data-status="">
+PASTE HERE
+</pre>
+
+<pre class="law" hidden data-no="Sovereign Act No. 005" data-title="Monetary Authority and Currency Regulation Act" data-status="">
+PASTE HERE
+</pre>
+
+<pre class="law" hidden data-no="Sovereign Act No. 006" data-title="Civil Code of the Imperial Realm" data-status="">
+PASTE HERE
+</pre>
+
+<pre class="law" hidden data-no="Royal Decree No. 2026-04" data-title="Royal Decree" data-status="Partly void, S.T. Case No. 2026-5: the Royal Assent designation">
+PASTE HERE
+</pre>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+/* Each <pre class="law"> becomes one portal and one section */
+const laws=[...document.querySelectorAll("pre.law")].map(e=>{
+ const t=e.textContent.replace(/^\s*\n|\s+$/g,"");
+ return {...e.dataset, text:t.trim()==="PASTE HERE"?"Text not yet added.":t};
+});
+let hits=[],at=0;
+function render(term){
+ const re=term&&new RegExp("("+term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+")+")","gi");
+ const mark=s=>re?s.split(re).map((x,i)=>i%2?`<mark>${esc(x)}</mark>`:esc(x)).join(""):esc(s);
+ $("text").innerHTML=laws.map((l,n)=>`<article id="a${n}"><h2>${mark(l.no+" – "+l.title)}</h2>${l.status?`<p class="head">⚠ ${mark(l.status)}</p>`:""}<p style="white-space:pre-wrap">${mark(l.text)}</p></article>`).join("");
+ hits=[...document.querySelectorAll("mark")];
+}
+function jump(n){
+ if(!hits.length){$("count").textContent=$("q").value.trim()?"0 found":"";return;}
+ hits[at]?.classList.remove("now");
+ at=(n+hits.length)%hits.length;
+ hits[at].classList.add("now");
+ hits[at].scrollIntoView({block:"center"});
+ $("count").textContent=`${at+1} of ${hits.length}`;
+}
+render("");
+$("portals").innerHTML=laws.map((l,n)=>`<a href="#a${n}"><b>${esc(l.no)}</b>${esc(l.title)}</a>`).join("");
+
+let timer;
+$("q").oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{const t=$("q").value.trim();render(t.length>1?t:"");at=0;jump(0);},350);};
+$("q").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();jump(at+(e.shiftKey?-1:1));}};
+$("next").onclick=()=>jump(at+1);
+$("prev").onclick=()=>jump(at-1);
+
+/* Flag, particles, clock, back to top */
+for(let i=0;i<40;i++){const s=document.createElement("span");s.style.cssText=`left:${i*2.5}%;width:2.5%;background-size:4000% 100%;background-position:${i*100/39}% 0;--a:${1+i*.22}px;animation-delay:${-4+i*.07}s`;$("flag").append(s);}
+for(let i=0;i<18;i++){const p=document.createElement("i");p.style.cssText=`left:${Math.random()*100}%;animation-duration:${9+Math.random()*9}s;animation-delay:${Math.random()*8}s`;document.querySelector(".hero").append(p);}
+const tick=()=>$("clock").textContent=new Date().toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",second:"2-digit"});
+tick();setInterval(tick,1000);
+addEventListener("scroll",()=>$("top").classList.toggle("show",scrollY>500));
+$("top").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+</script>
+</body>
+</html>
