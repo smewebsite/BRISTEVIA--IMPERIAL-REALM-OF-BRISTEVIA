@@ -83,6 +83,8 @@ footer strong{color:var(--gold)}
 .hero>:not(.flag):not(i){position:relative;z-index:2}
 .hero h1,.hero p{text-shadow:0 2px 6px #000,0 0 18px #000}
 .hero i{z-index:1;width:5px;height:5px;box-shadow:0 0 8px 2px #ffd966,0 0 20px 6px #e3bd45}
+.bar .seal{flex:none;width:52px;height:52px;margin:0;font-size:24px;background:var(--deep)}
+@media(max-width:450px){.bar{gap:5px}.bar .seal{width:38px;height:38px;font-size:18px}.bar .search input{padding:11px 12px}}
 </style>
 </head>
 <body>
@@ -92,7 +94,6 @@ footer strong{color:var(--gold)}
  <h1>BRISTEVIA</h1>
  <p>Imperial Realm of Bristevia</p>
  <p><em>Crown, Nation, Sovereignty</em></p>
- <div class="seal">⚜</div>
 </header>
 
 <nav>
@@ -101,6 +102,7 @@ footer strong{color:var(--gold)}
 </nav>
 
 <div class="bar">
+<div class="seal">⚜</div>
 <div class="search">
  <input type="search" id="q" placeholder="Search the whole website..." aria-label="Search the website" autocomplete="off">
  <div id="results" aria-live="polite"></div>
