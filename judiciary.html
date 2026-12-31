@@ -1,0 +1,2514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supreme Tribunal | Imperial Realm of Bristevia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--royal:#2148b0;--deep:#102a78;--night:#0b1d52;--gold:#e3bd45;--cream:#fff6d6}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--royal);color:var(--cream);font:500 20px/1.65 "Cormorant Garamond",serif;padding-bottom:90px}
+h1,h2,.btn{font-family:Cinzel,serif}
+.hero{position:relative;overflow:hidden;min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px}
+#flag span{position:absolute;top:-24px;bottom:-24px;background:url("bristevia-flag.jpg") no-repeat;animation:wave 4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:translateY(var(--a)) scaleX(1.08);filter:brightness(1.1)}50%{transform:translateY(calc(var(--a)*-1)) scaleX(1.08);filter:brightness(.75)}}
+.shade{position:absolute;inset:0;background:#05124680}
+.hero i{position:absolute;bottom:0;width:5px;height:5px;border-radius:50%;background:#ffedac;box-shadow:0 0 10px 3px var(--gold);opacity:0;animation:rise linear infinite}
+@keyframes rise{20%,80%{opacity:.85}to{transform:translateY(-60vh)}}
+.hero h1,.hero p{position:relative;text-shadow:0 2px 8px #000,0 0 18px #000}
+h1{font-size:clamp(34px,7vw,70px);line-height:1.15}
+.bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px;background:var(--night);border-block:1px solid var(--gold)}
+.btn{background:var(--deep);color:var(--cream);border:1px solid var(--gold);border-radius:20px;padding:8px 14px;font-size:14px;text-decoration:none;cursor:pointer}
+#q{flex:1;min-width:140px;max-width:520px;padding:9px 16px;border-radius:20px;border:1px solid var(--gold);background:var(--deep);color:#fff;font:inherit}
+.seal{width:40px;height:40px;border:2px double var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);animation:spin 20s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#count{font-size:15px;min-width:64px;text-align:center}
+main{max-width:900px;margin:auto;padding:30px 16px}
+#portals{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-bottom:35px}
+#portals a{display:flex;flex-direction:column;justify-content:center;text-align:center;min-height:100px;padding:10px;border:1px solid var(--gold);border-top-width:3px;background:linear-gradient(145deg,#2449a8,var(--night));color:var(--cream);text-decoration:none;font-size:16px;line-height:1.3;transition:.3s}
+#portals a:hover{transform:translateY(-5px);box-shadow:0 0 22px #e3bd4588}
+#portals b{font:700 14px Cinzel,serif;color:var(--gold)}
+article{scroll-margin-top:130px;background:var(--deep);border:1px solid #e3bd4570;padding:24px 18px;margin-bottom:22px}
+h2{color:var(--gold);font-size:22px;text-align:center;margin-bottom:16px}
+article p{margin-bottom:12px;scroll-margin-top:150px}
+p.head{font-weight:700;color:var(--gold)}
+mark{background:#ffe27a;color:#111;scroll-margin-top:160px}
+mark.now{background:#ff9d2e;outline:2px solid #fff}
+#top{position:fixed;right:12px;bottom:12px;width:46px;height:46px;border-radius:50%;z-index:30;visibility:hidden}
+#top.show{visibility:visible}
+#clock{position:fixed;left:12px;bottom:12px;z-index:30;font-size:14px;line-height:1.3;border-radius:10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+#bench{text-align:center;padding:20px 0}
+.emblem{width:130px;max-width:40%}
+.benchgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;margin:18px 0}
+.justice{display:flex;align-items:center;gap:16px;margin:0;padding:14px;background:#0b1d52;border:1px solid #e3bd45;border-radius:8px;color:#fff;text-align:left}
+.justice img{width:42%;max-width:170px;aspect-ratio:3/4;object-fit:cover;object-position:top;border:2px solid #e3bd45}
+.justice h3{margin:0;color:#ffedac}
+.justice blockquote{margin:12px 0 0;font-style:italic;font-size:19px}
+.dl{margin-top:14px;cursor:pointer}
+@media(max-width:450px){.justice{flex-direction:column;text-align:center}.justice img{width:70%}}
+/* bigger pictures */
+#bench{max-width:1200px;margin:auto}
+.benchgrid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))!important;gap:24px!important}
+.justice{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;margin:0!important}
+.justice img{width:100%!important;max-width:460px!important;height:auto!important;aspect-ratio:3/4!important;object-fit:cover!important}
+.justice figcaption{width:100%;text-align:center}
+img[data-src^="tribunal-"]{height:auto;aspect-ratio:4/3!important}
+div:has(>figure>img[data-src^="tribunal-"]){grid-template-columns:1fr!important;max-width:900px;margin-inline:auto}
+/* Larger portraits, Chief Justice on top */
+#bench{max-width:1200px;margin-left:auto;margin-right:auto}
+#bench .benchgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+#bench figure.justice{display:flex;flex-direction:column;align-items:center;margin:0;flex:0 1 360px;width:100%;text-align:center}
+#bench figure.justice img{width:100%;max-width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+#bench figure.justice figcaption{width:100%}
+#bench figure.justice:first-child{flex:0 0 100%}
+#bench figure.justice:first-child img,#bench figure.justice:first-child figcaption{max-width:480px}
+</style>
+</head>
+<body>
+<div class="hero">
+ <div id="flag"></div><div class="shade"></div>
+ <h1>SUPREME TRIBUNAL</h1>
+ <p>Imperial Realm of Bristevia, 2026</p>
+</div>
+<div class="bar">
+ <a class="btn" href="index.html">⚜ Home</a>
+ <span class="seal">⚜</span>
+ <input type="search" id="q" placeholder="Search rulings and rules..." aria-label="Search rulings and rules">
+ <button class="btn" id="prev" aria-label="Previous match">▲</button>
+ <button class="btn" id="next" aria-label="Next match">▼</button>
+ <span id="count"></span>
+</div>
+<main>
+ <section id="bench">
+<img class="emblem" data-src="royal-emblem" alt="Royal emblem of Bristevia">
+<!-- Save your pictures as tribunal-building and tribunal-flag -->
+<div style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-bottom:30px;text-align:center">
+<figure style="margin:0"><img src="tribunal-building.jpg" data-src="tribunal-building" alt="Building of the Supreme Tribunal" style="width:100%;aspect-ratio:16/10;object-fit:contain;border:2px solid #e3bd45"><figcaption><h3>Building of the Supreme Tribunal</h3></figcaption></figure>
+<figure style="margin:0"><img src="tribunal-flag.jpg" data-src="tribunal-flag" alt="Flag of the Supreme Tribunal" style="width:100%;aspect-ratio:16/10;object-fit:contain;border:2px solid #e3bd45"><figcaption><h3>Flag of the Supreme Tribunal</h3></figcaption></figure>
+</div>
+<h2>THE JUSTICES</h2>
+<div class="benchgrid">
+<figure class="justice">
+ <img data-src="chief-justice-jay-britney-balbin" alt="Chief Justice Jay Britney Balbin">
+ <figcaption><h3>Jay Britney Balbin</h3><small>Chief Justice</small>
+ <blockquote>Type this justice’s quote here.</blockquote></figcaption>
+</figure>
+<figure class="justice">
+ <img data-src="associate-justice-andrea-estomago" alt="Associate Justice Andrea Estomago">
+ <figcaption><h3>Andrea Estomago</h3><small>Associate Justice</small>
+ <blockquote>Type this justice’s quote here.</blockquote></figcaption>
+</figure>
+<figure class="justice">
+ <img data-src="associate-justice-ronjie-estomago" alt="Associate Justice Ronjie Estomago">
+ <figcaption><h3>Ronjie Estomago</h3><small>Associate Justice</small>
+ <blockquote>Type this justice’s quote here.</blockquote></figcaption>
+</figure>
+<figure class="justice">
+ <img data-src="associate-justice-gabriel-estomago" alt="Associate Justice Gabriel Estomago">
+ <figcaption><h3>Gabriel Estomago</h3><small>Associate Justice</small>
+ <blockquote>Type this justice’s quote here.</blockquote></figcaption>
+</figure>
+<figure class="justice">
+ <img data-src="associate-justice-jeaya-brielle-balbin" alt="Associate Justice Jeaya Brielle Balbin">
+ <figcaption><h3>Jeaya Brielle Balbin</h3><small>Associate Justice</small>
+ <blockquote>Type this justice’s quote here.</blockquote></figcaption>
+</figure>
+<figure class="justice">
+ <img data-src="associate-justice-niccolo-machiavelli" alt="Associate Justice Niccolo Machiavelli">
+ <figcaption><h3>Niccolo Machiavelli</h3><small>Associate Justice</small>
+ <blockquote>Type this justice’s quote here.</blockquote></figcaption>
+</figure>
+<figure class="justice">
+ <img data-src="associate-justice-robert-greene" alt="Associate Justice Robert Greene">
+ <figcaption><h3>Robert Greene</h3><small>Associate Justice</small>
+ <blockquote>Type this justice’s quote here.</blockquote></figcaption>
+</figure>
+<figure class="justice">
+ <img data-src="associate-justice-zhuge-liang" alt="Associate Justice Zhuge Liang">
+ <figcaption><h3>Zhuge Liang</h3><small>Associate Justice</small>
+ <blockquote>Type this justice’s quote here.</blockquote></figcaption>
+</figure>
+<figure class="justice">
+ <img data-src="associate-justice-marcus-aurelius" alt="Associate Justice Marcus Aurelius">
+ <figcaption><h3>Marcus Aurelius</h3><small>Associate Justice</small>
+ <blockquote>Type this justice’s quote here.</blockquote></figcaption>
+</figure>
+</div>
+</section>
+<nav id="portals"></nav>
+ <div id="text"></div>
+</main>
+<div class="btn" id="clock"></div>
+<button class="btn" id="top" aria-label="Back to top">↑</button>
+
+<!-- ADD A FUTURE RULING: copy the blank block below, paste it under the last ruling,
+ then fill in data-no, data-title and the exact text. Portal, search and download appear by themselves.
+
+<pre class="law" hidden data-no="Case No." data-title="Petitioner v. Respondent" data-status="">
+PASTE HERE
+</pre>
+-->
+<pre class="law" hidden data-no="Rules of Tribunal" data-title="Official Rules" data-status="">
+RULES OF TRIBUNAL
+OFFICIAL RULES — APPROVED BY THE SUPREME TRIBUNAL
+
+These Rules establish a simple, fair, and workable process for resolving disputes in Bristevia. They are
+designed for the Bristevian virtual realm and shall be applied consistently with the Constitution and valid
+Imperial laws. Their purpose is to secure fair hearings and reliable decisions without needless steps, delay,
+or expense.
+
+PART I — THE JUDICIAL SYSTEM
+1. Judicial authority. Judicial power is exercised by the Supreme Tribunal, the Special Courts of Appeals,
+the Regional Trial Courts, and the Municipal Trial Courts, in accordance with the Constitution and these
+Rules.
+2. Supreme Tribunal. The Supreme Tribunal is the highest court of Bristevia. It consists of one Chief
+Justice and eight Associate Justices.
+3. Divisions and En Banc. The Supreme Tribunal may sit in three Divisions of three Justices each or En
+Banc with all nine Justices, subject to the Constitution and these Rules.
+4. Special Courts of Appeals. There shall be five Special Courts of Appeals, one for each region. Each
+Special Court of Appeals consists of three Judges.
+5. Specialized branches. A Special Court of Appeals may organize internal branches, including Criminal,
+Civil, Family, Administrative, Commercial, or Military branches. A branch is part of its Special Court and is
+not a separate appellate court.
+6. Regional Trial Courts. A Regional Trial Court shall be established in every province, every regional
+capital city, and the National Capital, as provided by Bristevian law.
+7. Municipal Trial Courts. A Municipal Trial Court shall be established in every city and town and in other
+territories designated by law.
+8. Territories without a court. If a territory has no resident Municipal Trial Court, Regional Trial Court, or
+Special Court of Appeals, the case shall be assigned to the nearest court with proper authority.
+9. Court levels. Municipal Trial Courts and Regional Trial Courts are courts of first instance. Appeals from
+either court go directly to the Special Court of Appeals for the region.
+10. No intermediate appeal. No appeal from a Municipal Trial Court shall pass through a Regional Trial
+Court. The appeal goes directly to the appropriate Special Court of Appeals.
+11. Jurisdiction by law. The subject matters, territorial authority, and monetary or other limits of Municipal
+Trial Courts and Regional Trial Courts shall be fixed by Imperial law or an official jurisdiction schedule. A
+court shall not hear a matter outside its authority.
+12. Supreme Tribunal jurisdiction. The Supreme Tribunal shall exercise the original and appellate
+jurisdiction granted to it by Article VIII of the Constitution. These Rules shall not enlarge that jurisdiction.
+
+
+PART II — STARTING A CASE
+13. Who may file. A person or lawful entity whose right or interest is affected may bring a case before a
+court with authority over the matter.
+14. Filing. A case begins when the claimant files a written complaint, petition, or other permitted initiating
+document with the proper court office.
+15. Required information. The filing must identify the parties, state the important facts, explain the relief
+requested, and include the documents or other material reasonably available to support the claim.
+16. Good-faith filing. A person filing a case must do so honestly and must not knowingly submit false
+information, conceal a material fact, or use court process to harass another person.
+17. Registration. The court office shall record the case, assign a case number, and inform the filing party
+that the case has been received.
+18. Initial review. The Judge shall check whether the court has authority over the case and whether the
+filing gives the other side fair notice of the claim.
+19. Correction of filing. If a filing has a correctable defect, the court may allow the party to correct it
+instead of dismissing the case, where fairness permits.
+20. Notice to the other side. The court shall arrange reliable notice of the case and provide the other side
+with the initiating document and supporting material.
+21. Answer. The responding party shall be given a reasonable opportunity to admit, deny, or explain the
+allegations and to raise any lawful defense.
+22. Failure to respond. If a party does not respond after proper notice and a fair opportunity, the court may
+proceed on the available record. The court must still determine whether the claim is legally and factually
+supported.
+23. Urgent protection. When serious harm to a person, property, or an important right may occur before
+the case is decided, the court may issue a temporary protective order. The affected party must be given a
+fair opportunity to challenge the order.
+24. Change of venue. A court may transfer the place of hearing when necessary to protect fairness, safety,
+or the proper administration of justice. The Supreme Tribunal may order a change of venue as provided by
+the Constitution.
+25. Settlement. At any stage, the court may help the parties explore a voluntary settlement. No party may
+be forced to settle, and any settlement must be recorded clearly.
+
+PART III — HEARING AND PROOF
+26. Fair opportunity. Each party must have a meaningful opportunity to understand the case, answer the
+other side, present relevant material, and challenge material relied upon against them.
+27. Impartial Judge. A Judge or Justice must be neutral and must decide the case only on the record and
+the applicable law.
+
+
+28. Disclosure of evidence. Each party shall provide the other side with the evidence it intends to rely
+upon, unless the court orders a limited exception for a proper reason.
+29. Documents and records. Relevant documents, records, photographs, recordings, and other reliable
+material may be presented in a form the court can examine.
+30. Witnesses. A party may present witnesses with relevant knowledge. The other side may ask
+reasonable questions to test the witness's account.
+31. Reliable evidence. The court shall consider the relevance, reliability, and fairness of the evidence. It
+may exclude material that is irrelevant, unreliable, unlawfully obtained, or unfairly prejudicial.
+32. Criminal cases. In a criminal case, the accused must be informed of the charge, treated as innocent
+unless proven guilty, and given a fair chance to defend against the charge. The prosecution must prove
+guilt under the standard established by Bristevian law.
+33. Focused hearing. The Judge should identify the real questions in dispute and hold one focused
+hearing where that is sufficient. Further hearings may be held when necessary for fairness or to clarify
+important evidence.
+34. Decision on written record. If the facts and evidence can fairly be assessed through written
+submissions, the court may decide the case without an oral hearing.
+35. Court questions. The Judge may ask questions to clarify the facts, narrow the issues, or identify what
+remains unresolved. The Judge must remain impartial.
+36. Record of proceedings. The court office shall keep an orderly record of filings, evidence received,
+hearings, orders, and decisions.
+
+PART IV — DECISIONS OF FIRST-INSTANCE
+COURTS
+37. Decision. After considering the case, the Judge shall issue a written decision stating the material facts,
+the issues, the applicable law, and the reasons for the result.
+38. Relief granted. The decision shall state clearly what each party must do, must stop doing, may receive,
+or is otherwise entitled to.
+39. Delivery of decision. The court office shall provide the decision to the parties or their authorized
+representatives and record the date of delivery.
+40. Correction of clerical errors. The court may correct a typographical, arithmetic, or recording error. A
+correction must not change the substance of the decision.
+41. Reconsideration in first-instance courts. A party may ask the same Municipal Trial Court or Regional
+Trial Court to reconsider its decision on a stated legal or factual ground, in accordance with the period and
+procedure set by the court or applicable law.
+42. Appeal from first-instance courts. A party may appeal a final decision of a Municipal Trial Court or
+Regional Trial Court directly to the Special Court of Appeals for that region, subject to the applicable
+grounds and procedure.
+
+
+43. Appeal record. The court office shall transmit the decision, material filings, evidence, and other
+necessary parts of the record to the Special Court of Appeals.
+
+PART V — SPECIAL COURTS OF APPEALS
+44. Appellate review. The Special Court of Appeals shall review appeals from Municipal Trial Courts and
+Regional Trial Courts within its region.
+45. Scope of review. The Special Court may review errors of fact, law, procedure, or jurisdiction within the
+authority granted by Bristevian law.
+46. Written submissions. The Special Court may decide an appeal on the record and written submissions.
+It may request focused explanations or hold a hearing when necessary.
+47. Decision. The three Judges shall deliberate and vote. The decision shall state the result, material
+reasons, and the vote as required by Bristevian law.
+48. Available action. The Special Court may affirm, reverse, modify, or set aside the decision, or return the
+matter to the lower court with clear directions, as permitted by law.
+49. Further review. A decision of a Special Court of Appeals may be brought to the Supreme Tribunal only
+when the Constitution or Bristevian law permits Supreme Tribunal review.
+50. Internal branches. A specialized branch may manage and hear matters assigned to it, but the decision
+remains a decision of its Special Court of Appeals.
+
+PART VI — SUPREME TRIBUNAL
+51. Access to the Tribunal. A matter may be brought before the Supreme Tribunal only under its original
+jurisdiction or through a form of review allowed by Article VIII of the Constitution or valid Bristevian law.
+52. Matters for En Banc hearing. Cases involving the constitutionality of a Treaty, Imperial or Foreign
+Accord, Executive Decree, or Law shall be heard En Banc. Other matters shall be heard En Banc when
+required by the Constitution or these Rules.
+53. Division hearing. A matter assigned to a Division shall be decided by the participating Justices in
+accordance with the constitutional voting requirement. A Division decision requires the concurrence of a
+majority of those who participated and voted, but never fewer than three Justices.
+54. Referral to En Banc. If a Division does not obtain the required concurring votes, the matter shall be
+referred to the Supreme Tribunal En Banc for final judgment.
+
+Procedure before the Supreme Tribunal
+54A. Registration and assignment. The Clerk of the Supreme Tribunal shall receive, register, and docket
+every matter properly filed before the Tribunal. The matter shall be assigned to the proper Division or to the
+Tribunal En Banc in accordance with the Constitution and these Rules.
+54B. Assignment of ponente. After assignment of the matter, the Chief Justice or the Presiding Justice of
+the assigned Division, as applicable, shall designate a participating Justice as ponente. Assignment should
+be made through a fair and orderly rotation, subject to the proper administration of the Tribunal.
+
+
+54C. Study and preparation of the decision. The ponente shall examine the case records, identify the
+questions for resolution, consider the applicable law, and prepare a proposed written decision stating the
+material facts, issues, and reasons for the proposed judgment.
+54D. Circulation and deliberation. The ponente shall circulate the proposed decision to the participating
+Justices. The Justices shall deliberate, debate, and consider the proposed decision before voting. The
+ponente may revise the proposed decision to reflect the matters agreed upon during deliberation.
+54E. Approval. The proposed decision shall become the decision of the Supreme Tribunal only upon
+obtaining the concurrence required by the Constitution. The ponente shall prepare the final text reflecting
+the Tribunal’s approved judgment and any separate concurring or dissenting opinions.
+54F. Promulgation. After approval, the ponente shall transmit the final decision to the Clerk of the
+Supreme Tribunal. The Clerk shall officially record the date of promulgation, authenticate the official copy,
+enter the decision in the Tribunal’s records, and release it in the manner directed by the Tribunal.
+54G. Service and publication. The Clerk shall furnish the parties with copies of the promulgated decision.
+Decisions establishing legal doctrines or principles shall be included in the official reports or other official
+publication of the Supreme Tribunal for reference by the courts and the public.
+54H. Ponente upon referral to En Banc. When a matter is referred from a Division to the Tribunal En
+Banc, the Chief Justice shall designate a participating Justice as ponente for the En Banc proceedings. The
+En Banc may retain the existing ponente when appropriate.
+55. En Banc decision. An En Banc decision shall be reached by the majority of the Justices who actually
+participated in deliberations and voted, as provided by the Constitution.
+56. Deliberation. The Justices shall deliberate, debate, and consider the legal questions before voting. The
+decision shall reflect the Tribunal's judgment.
+57. Opinions and vote. The decision may include concurring or dissenting opinions. The official record
+shall show the result and the votes of the participating Justices.
+58. Finality; no reconsideration. A final decision of the Supreme Tribunal is conclusive within the
+Bristevian judicial system. No motion for reconsideration or further appeal shall be allowed before the
+Supreme Tribunal. The Tribunal may correct a clerical or recording error only if the correction does not alter
+the substance of its decision.
+59. Binding doctrine. The legal doctrines and principles established by the Supreme Tribunal in its
+decisions form part of Bristevia's legal system and shall guide and bind courts in later cases.
+60. Changing precedent. A doctrine or principle laid down by the Supreme Tribunal, whether in Division or
+En Banc, may be modified or reversed only by the Supreme Tribunal sitting En Banc.
+61. Effect on parties. The specific orders in a final judgment bind the parties to that case. The legal
+doctrine stated in the judgment shall be applied in later cases as required by the Constitution and these
+Rules.
+
+PART VII — FAIRNESS, COURT AUTHORITY,
+AND ENFORCEMENT
+
+
+62. Disqualification. A Judge or Justice must not take part in a case where a personal, financial, family, or
+other serious conflict could reasonably call impartiality into question. The reason for disqualification shall be
+recorded.
+63. Equal treatment. Every person shall receive fair treatment regardless of rank, wealth, office, region,
+status, or personal connection.
+64. Privacy and closed proceedings. The court may limit public access to sensitive family, child-related,
+personal, or security information when necessary to protect a person or the proper administration of justice.
+The reason shall be recorded.
+65. Court orders. Parties and persons subject to a court order must comply with it unless it is lawfully
+changed or set aside by a court with authority.
+66. Contempt and obstruction. A court may address deliberate disobedience, intimidation of participants,
+disruption of proceedings, or other conduct that obstructs justice. The person concerned must be informed
+of the alleged conduct and given a fair opportunity to respond.
+67. Sanctions. Any sanction must be proportionate, supported by stated reasons, and authorized by
+Bristevian law. These Rules do not create a new criminal offense or punishment.
+68. Enforcement of final decisions. When a decision becomes final, the court that issued it, or the court
+designated by law, shall issue the directions needed to carry it out.
+69. Enforcement assistance. A public officer or authorized enforcement officer shall assist in carrying out
+a final court order as required by law. Any enforcement action must remain within the terms of the decision.
+70. Costs and assistance. The court may allocate reasonable case costs as permitted by law. A person
+who cannot afford access to the courts may seek legal assistance under the system established by
+Bristevian law.
+71. Court offices. Each court shall maintain an office responsible for receiving filings, keeping records,
+issuing notices, transmitting records, and providing copies of court documents.
+72. Judicial administration. The Supreme Tribunal shall exercise the administrative supervision over
+courts and court personnel granted to it by the Constitution.
+73. Abuse of process. A court may reject a plainly dishonest, repetitive, or abusive filing after giving the
+filer a fair opportunity to explain. This power must not be used to block a genuine claim.
+74. Unprovided matters. When these Rules do not address a procedural question, the court shall adopt
+the simplest fair method consistent with the Constitution, applicable Bristevian law, and the right to be
+heard.
+75. Amendments. These Rules may be amended by the Supreme Tribunal in the manner provided by the
+Constitution.
+76. Effectivity. These Rules shall take effect upon their official adoption and publication or issuance by the
+proper Bristevian authority.
+
+PART VIII — THE BRISTEVIAN CASE PATH
+
+
+Beginning: A case begins in the Municipal Trial Court or Regional Trial Court with authority over it, unless
+the Constitution gives the Supreme Tribunal original jurisdiction.
+First-instance decision: The trial court gives notice, receives the response, considers the evidence,
+conducts a focused hearing when needed, and issues a reasoned written decision.
+Regional appeal: An appeal from either first-instance court goes directly to the Special Court of Appeals
+for the region.
+Supreme Tribunal review: A further matter may reach the Supreme Tribunal only when its constitutional or
+lawful jurisdiction permits review.
+Final decision: The Supreme Tribunal's final decision ends the judicial process. Its legal doctrines guide
+future cases, and the final orders are enforced.
+
+IMPLEMENTATION NOTES
+·
+
+These Rules establish the procedural framework for Bristevia's virtual realm. Subject-matter
+assignments, monetary limits, and territorial boundaries of first-instance courts shall be governed by
+the applicable Bristevian jurisdiction schedule and Imperial law.
+
+·
+
+The Constitution establishes five regional Special Courts of Appeals in the judicial structure adopted
+for this Rules document. Their internal branches are administrative divisions of the same appellate
+court, not additional appellate institutions.
+
+·
+
+The Constitution provides the composition and voting rules for the Supreme Tribunal. It states that
+each Special Court of Appeals has three Judges who deliberate and vote, but does not itself specify
+a detailed voting formula for those courts. These Rules therefore leave that detail to a focused
+Bristevian law or schedule rather than inventing a constitutional rule.
+
+·
+
+The Constitution describes the Supreme Tribunal as having final authority and makes its legal
+doctrines part of Bristevia's legal system. These Rules accordingly provide no motion for
+reconsideration or further appeal from a final Supreme Tribunal decision.
+
+·
+
+The Supreme Tribunal has approved these Rules as the official procedural framework of the
+Bristevian judiciary. The jurisdiction schedule for the Municipal Trial Courts and Regional Trial
+Courts shall be read together with these Rules.
+</pre>
+
+<pre class="law" hidden data-no="S.T. Case No. 2026-001" data-title="McTavish v. Balbin" data-status="">
+S.T. Case No. 2026-001 | Page 1
+SUPREME TRIBUNAL OF THE IMPERIAL REALM OF BRISTEVIA
+Stephara City
+S.T. CASE NO. 2026-001
+SOAP A. MCTAVISH, Petitioner,
+v.
+JAY BRITNEY BALBIN, Respondent.
+FINAL JUDGMENT
+Ponente: Justice Ronjie Estomago
+Before the Tribunal is a Petition for Quo Warranto challenging the appointment of Jay
+Britney Balbin as Chief Justice and her simultaneous status as Souveria.
+I. RULING
+The Petition is DENIED for failure to establish, through sufficient evidence, that the
+Respondent unlawfully holds the office of Chief Justice or that her appointment violated the
+Constitution.
+Under Article VIII, Sections 2 and 16, the Souverion exercises appointment authority,
+subject to the constitutionally prescribed screening and recommendation process of the Imperial
+Bar Council. Article XIII, Section 2(B) further requires formal confirmation and sealing of the
+appointment.
+The materials submitted contain an account of the appointment process and a draft
+Appointment Instrument No. 001. However, the absence of authenticated supporting documents
+in the present record does not, by itself, establish that the required constitutional procedures were
+violated.
+The Petitioner has not sufficiently demonstrated that the Imperial Bar Council failed to
+recommend at least three qualified nominees, that the Respondent improperly participated in her
+own selection, or that the appointment lacked the required formal confirmation and sealing.
+Regarding the Respondent's simultaneous status as Souveria, Article XII, Section 6
+prohibits dual holding when the positions are legally incompatible, create a conflict of interest, or
+undermine the independence of either office. The present record does not sufficiently establish
+
+
+that Souveria is a separate public office carrying duties incompatible with the office of Chief
+Justice.S.T. Case No. 2026-001 | Page 2
+The Tribunal will not invalidate a constitutional appointment on speculation alone. A quo
+warranto petition requires proof of unlawful entitlement to the office.
+II. CONSTITUTIONALITY
+No constitutional violation sufficient to invalidate the Respondent's title has been
+established in this proceeding.
+Accordingly, the appointment remains undisturbed. This judgment does not prevent a
+properly instituted future action based on competent and authenticated evidence of a
+constitutional violation.
+III. DISPOSITIVE PORTION
+WHEREFORE, premises considered, the Petition for Quo Warranto filed by Soap A.
+McTavish against Jay Britney Balbin is hereby DENIED for failure to establish unlawful
+entitlement to the office of Chief Justice.
+The Respondent's title to the office remains undisturbed.
+This denial is without prejudice to a future action supported by competent evidence
+establishing a specific constitutional violation.
+SO ORDERED.
+Stephara City, Imperial Realm of Bristevia.
+JUSTICE RONJIE ESTOMAGO
+Majority Ponente
+CONCURRING:
+JUSTICE NICCOLO MACHIAVELLI
+JUSTICE ZHUGE LIANG
+JUSTICE ROBERT GREENE
+JUSTICE MARCUS AURELIUS
+SEPARATE OPINIONS:
+JUSTICES JEAYA BRIELLE BALBIN and GABRIEL ESTOMAGO
+Concurring in the denial of ouster; favoring limited authentication proceedings.
+
+
+JUSTICE ANDREA ESTOMAGOS.T. Case No. 2026-001 | Page 3
+Dissenting; favoring remand for further evidentiary proceedings.
+RECUSAL:
+CHIEF JUSTICE JAY BRITNEY BALBIN
+Respondent; did not participate in the adjudication.
+</pre>
+
+<pre class="law" hidden data-no="S.T. Case No. 2026-002" data-title="Marcellan v. Imperial Assembly" data-status="">
+REPORTS OF CASES​
+SUPREME TRIBUNAL OF BRISTEVIA
+
+ELIAS V. MARCELLAN​
+v.​
+IMPERIAL ASSEMBLY OF BRISTEVIA, PROVINCIAL GOVERNMENT OF VELANDOR,​
+AND HON. BENNY LOR, IN HIS CAPACITY AS GOVERNOR OF VELANDOR
+
+S.T. Case No. 2026-002​
+En Banc • December 2026 (simulated date)​
+Petition for Prohibition and Judicial Review, with Application for Interim Injunctive Relief and Declaration of
+Unconstitutionality
+
+SIMULATED BRISTEVIAN CASE REPORTER
+Prepared in SCRA-inspired format for the Bristevia fictional legal record. This is a consolidated casereporting document, not an actual judgment of any real court.
+
+CASE INFORMATION
+Case
+
+Elias V. Marcellan v. Imperial Assembly of
+Bristevia, et al.
+
+Docket
+
+S.T. Case No. 2026-002
+
+Court
+
+Supreme Tribunal of the Imperial Sovereign of
+Bristevia, En Banc
+
+Ponente
+
+Justice Marcus Aurelius
+
+Nature
+
+Petition for prohibition and judicial review; interim
+injunctive relief; declaration of unconstitutionality
+
+
+Challenged enactment
+
+Sovereign Act No. 002 (SA 002)
+
+Subject
+
+Conversion of the Special Territory of Jeasur into a
+municipal town under the Province of Velandor
+
+Disposition
+
+Petition partly granted; SA 002 declared
+unconstitutional and null and void by a 5–4 vote
+
+Vote
+
+5 votes for complete nullification; 4 votes against
+complete nullification
+
+SYLLABUS
+1. CONSTITUTIONAL LAW; TERRITORIAL ORGANIZATION; LEGISLATIVE POWER.—The Imperial
+Assembly has exclusive constitutional authority to determine the creation, modification, or abolition of
+territorial units. This authority is nevertheless subject to the Constitution and does not dispense with the
+separate constitutional requirement governing territorial boundaries.
+2. TERRITORIAL BOUNDARIES; ARTICLE XIX, SECTION 4(a).—The boundaries of provinces, cities,
+towns, villages, districts, and regions must be fixed and published in the official Bristevia Atlas and Map,
+approved by the Souverion. The majority treats this requirement as a condition that must be satisfied before
+a territory can acquire the legal status and jurisdiction of the proposed municipal town.
+3. ROYAL AUTHORITY; LEGISLATIVE VETO.—The Souverion’s constitutional role in approving official
+territorial boundaries is distinct from the Souverion’s role in the ordinary bill-presentation and veto process.
+A legislative veto override does not itself satisfy the separate boundary-approval requirement.
+4. REFERENDUM; PUBLIC CONSULTATION.—The Constitution does not expressly impose a universal
+referendum or unanimity requirement for every territorial conversion. The absence of unanimous consent,
+standing alone, does not invalidate a territorial statute. The record in this case does not permit a categorical
+finding that consultation either did or did not occur adequately.
+5. STATUTORY CONDITIONS PRECEDENT; SEVERABILITY.—The majority concludes that SA 002’s
+postponement of administrative transfer does not cure the defect it identifies in the Act’s conversion
+provision. Four Justices disagree with whole-statute nullification, reasoning that the Act can be construed
+conditionally and that its preparatory and protective provisions can survive.
+6. EN BANC VOTE.—Five Justices voted to declare SA 002 wholly unconstitutional and void; four opposed
+that remedy. Under Article VIII, Section 3(B), the five-vote majority constitutes the Tribunal’s en banc
+disposition, assuming all nine Justices participated and voted.
+
+DECISION
+MARCUS AURELIUS, J., ponente:
+
+
+This petition calls upon the Supreme Tribunal to determine the constitutional limits of the Imperial
+Assembly’s authority to convert the Special Territory of Jeasur into a municipal town under the Province of
+Velandor. The controversy is not whether the Assembly may reorganize territorial units. It may. The
+controversy is whether the conversion authorized by Sovereign Act No. 002 may take effect while the
+constitutional requirements for fixing, publishing, and approving the town’s territorial boundaries remain
+outstanding.
+
+FACTS
+Jeasur was designated a Special Territory under Sovereign Act No. 001, the Territorial Organization and
+Administrative Boundaries Act of 2026. Section 6 of SA 001 placed Jeasur under temporary administration
+of the Imperial Government pending subsequent legislation.
+Thereafter, the Governor of Velandor, Hon. Benny Lor, submitted Legislative Petition No. 001 requesting
+that Jeasur be converted into a municipal town under the Province of Velandor. The proposal proceeded
+through the Imperial Assembly as House Bill No. 002.
+The bill passed both Houses but was vetoed by the Souverion. Upon reconsideration, the Domus Curialum
+recorded 164 votes in favor and 81 against, while the Magnum Consilium recorded 20 votes in favor and 10
+against. The Assembly treated these tallies as satisfying the two-thirds override requirement under Article
+VI, Section 7(D) of the Constitution.
+The resulting measure was numbered Sovereign Act No. 002 and titled: “An Act Converting the Special
+Territory of Jeasur into a Municipal Town under the Province of Velandor, Providing for Its Local
+Administration, Preserving National Government Functions, and for Other Purposes.” Its principal author
+was Hon. Antoine E. Dresden, District 1 Representative of Velandor, of the Liberal Party.
+SA 002 purported to convert Jeasur into a municipal town under Velandor. At the same time, the Act
+contained safeguards. It contemplated that precise territorial boundaries would be established through an
+official territorial description and boundary schedule, published in the official Bristevia Atlas and Map, and
+approved in accordance with Article XIX, Section 4(a). It also preserved Imperial Government authority over
+national institutions, offices, facilities, personnel, units, and operations.
+The Act further required a transition plan, fiscal and administrative feasibility assessment, identification of
+national and local functions, protection of residents’ rights and services, and compliance reports. Section 11
+enumerated conditions precedent to actual administrative transfer, including completion and verification of
+the territorial description, constitutional publication and approval, fiscal and administrative assessment,
+preparation of a transition plan, identification of national institutions and functions, establishment of local
+representation and service arrangements, and submission of compliance reports.
+Petitioner Elias V. Marcellan, a citizen and resident of Jeasur, challenged SA 002. He did not deny the
+Imperial Assembly’s general authority to legislate on territorial organization. Rather, he questioned the
+adequacy of the consultation record and argued that the conversion disregarded Jeasur’s special status
+and the constitutional allocation of authority between the Imperial Assembly, the Souverion, and the people.
+The petition sought to preserve Jeasur’s status as a Special Territory under direct Imperial administration
+and to prevent Velandor from assuming municipal control. Petitioner did not seek separation from the
+Souverion or from the Imperial Government.
+The record presented to the Tribunal did not establish that consultation was wholly absent, nor did it
+establish that consultation was adequate. The record likewise did not conclusively resolve every detail
+concerning the official territorial description, publication, and approval required by Article XIX, Section 4(a).
+
+
+The parties’ dispute therefore centers on the legal effect of SA 002’s conversion clause and whether its
+deferred implementation provisions are sufficient to preserve the constitutional boundary-approval process.
+
+ISSUES
+1. Whether the Imperial Assembly has constitutional authority to convert Jeasur from a Special
+Territory into a municipal town under Velandor.
+2. Whether Article XIX, Section 4(a) requires the boundaries of the proposed municipal town to be
+fixed, published in the official Bristevia Atlas and Map, and approved by the Souverion before the
+conversion may acquire legal effect.
+3. Whether the veto override under Article VI, Section 7(D) displaced or satisfied the Souverion’s
+separate role in approving territorial boundaries.
+4. Whether the absence of a referendum, unanimous consent, or a conclusive consultation record
+independently invalidates SA 002.
+5. Whether SA 002’s conditions precedent and severability clause permit the Act to be upheld subject
+to a prohibition against premature administrative transfer, or whether the entire Act must be
+declared unconstitutional.
+6. Whether the petition warrants prohibition against the Provincial Government of Velandor and
+Governor Benny Lor.
+
+RULING
+The petition is PARTLY GRANTED. By a vote of five (5) to four (4), the Tribunal declares Sovereign Act No.
+002 unconstitutional and null and void for failure to conform to Article XIX, Section 4(a), in relation to Article
+XX, Section 1 of the Constitution.
+The Tribunal recognizes the Imperial Assembly’s authority to determine the creation, modification, or
+abolition of territorial units. The Special Territory designation under SA 001 does not confer permanent
+immunity from subsequent legislative reorganization. However, legislative authority must be exercised in
+conformity with all applicable constitutional requirements.
+Article XIX, Section 4(a) provides that the boundaries of provinces, cities, towns, villages, districts, and
+regions shall be fixed and published in the official Bristevia Atlas and Map, approved by the Souverion. The
+requirement is mandatory. The majority construes the provision as more than a clerical or post-enactment
+mapping formality: a municipal town must have legally ascertainable territorial limits before the conversion
+can confer the legal status and jurisdiction of that town.
+SA 002, Section 3, states that Jeasur is converted into a municipal town under Velandor. Section 4,
+however, contemplates that the precise territorial description and boundary schedule will be established
+later, while Section 11 postpones actual administrative transfer until specified conditions are fulfilled. In the
+majority’s view, the Act’s conversion clause purports to effect the legal conversion before the
+constitutionally required territorial limits have been fixed, published, and approved.
+The conditions precedent in Section 11 are substantial safeguards, but they do not cure the defect identified
+in Section 3. The Act separates conversion from administrative transfer; it does not, in the majority’s
+reading, expressly make the legal conversion itself conditional upon prior completion of Article XIX, Section
+
+
+4(a). The Constitution cannot be satisfied by postponing only the practical assumption of office if the statute
+has already purported to create the municipal unit and place it within a province.
+The Souverion’s boundary-approval function is distinct from the ordinary legislative veto. Article VI, Section
+7(D) governs the presentation of bills and the consequence of a veto override. Article XIX, Section 4(a)
+separately requires approval of the official territorial boundaries by the Souverion. The override votes
+therefore do not, by themselves, establish that the constitutional boundary process has been completed.
+The Court does not hold that every territorial conversion requires a referendum or unanimous consent. No
+such universal requirement appears in the constitutional provisions placed before the Tribunal. Nor does
+the divided or inconclusive consultation record, without more, establish that the enactment is void. The
+Tribunal declines to make a factual finding that consultation was either adequate or entirely absent on the
+record presented.
+The recorded override votes were 164–81 in the Domus Curialum and 20–10 in the Magnum Consilium.
+Those figures equal approximately 66.94% and 66.67%, respectively, of the recorded votes cast. Article VI,
+Section 7(D), however, does not expressly define in the text supplied to the Tribunal whether the two-thirds
+denominator is all members or only members voting. The record is insufficient to resolve membership,
+vacancies, quorum, abstentions, and the official voting roll. The Court does not rest its judgment on an
+independent finding that the override was invalid.
+Because the conversion clause is the central operative object of SA 002, and because the majority
+concludes that the remaining provisions cannot independently accomplish the Act’s principal purpose
+without the constitutionally defective conversion, the severability clause does not save the statute as a
+whole. The Court therefore declares SA 002 null and void in its entirety.
+This disposition does not prevent the Imperial Assembly from initiating a new territorial measure. Any future
+measure must comply with the Constitution, including the requirement that the boundaries of the proposed
+town be fixed and published in the official Bristevia Atlas and Map and approved by the Souverion before
+municipal jurisdiction is exercised.
+
+CONSTITUTIONAL FRAMEWORK
+1. Authority of the Imperial Assembly
+Article IX, Section 7, provides that the creation of provinces, districts, cities, towns, or villages shall be
+determined exclusively by the Imperial Assembly. Article XIX, Section 2, likewise provides that the creation,
+modification, or abolition of any territorial unit shall be determined exclusively by the Imperial Assembly.
+These provisions confer legislative authority over territorial organization.
+
+2. Mandatory boundary requirements
+Article XIX, Section 4(a), states that boundaries of provinces, cities, towns, villages, districts, and regions
+shall be fixed and published in the official Bristevia Atlas and Map, approved by the Souverion. The text
+expressly identifies the territorial units covered and the required acts of fixation, publication, and approval.
+
+3. Constitutional supremacy
+
+
+Article XX, Section 1, declares the Constitution the supreme law and provides that any law or governmental
+act inconsistent with it is null and void. The Assembly’s territorial power is therefore not an exemption from
+the boundary requirements.
+
+4. Judicial review
+Article VIII, Sections 4, 5, and 9, vest the Supreme Tribunal with authority to determine whether
+governmental acts conform to the Constitution and to nullify laws found unconstitutional. Article XIX,
+Section 4(b), also makes boundary and jurisdiction disputes subject to judicial review when necessary.
+
+RATIO DECIDENDI
+The decisive proposition is that the constitutional boundary requirement is a substantive condition for the
+legal establishment of a territorial unit as a municipality, not merely a later administrative task. A law cannot
+validly confer municipal status and jurisdiction while leaving the legally required territorial limits to be
+determined and approved at an indefinite later stage.
+The majority rejects the argument that Section 11’s postponement of actual administrative transfer
+necessarily cures Section 3. A distinction exists between the legal creation or conversion of a territorial unit
+and the later transfer of personnel, property, records, and services. The majority concludes that the former
+must itself conform to Article XIX, Section 4(a).
+The Court recognizes that this interpretation is contested. The dissenting and separate opinions maintain
+that the Act can be read as a conditional authorization, with no municipal jurisdiction arising until the
+constitutional boundary process is complete. The majority’s answer is that Section 3’s present-tense
+conversion language is not expressly conditioned on prior boundary approval, and that the statutory
+deferral of administrative transfer does not adequately cure that defect.
+
+DISPOSITIVE PORTION
+WHEREFORE, the petition is PARTLY GRANTED. By a vote of five (5) to four (4), Sovereign Act No. 002,
+entitled “An Act Converting the Special Territory of Jeasur into a Municipal Town under the Province of
+Velandor, Providing for Its Local Administration, Preserving National Government Functions, and for Other
+Purposes,” is hereby DECLARED UNCONSTITUTIONAL, NULL AND VOID for being inconsistent with
+Article XIX, Section 4(a), in relation to Article XX, Section 1 of the Constitution of the Imperial Sovereign of
+Bristevia.
+Accordingly:
+7. SA 002 shall have no force or effect as the legal basis for converting Jeasur into a municipal town
+under the Province of Velandor.
+8. The Provincial Government of Velandor and Governor Benny Lor are PROHIBITED from assuming
+municipal jurisdiction or administrative control over Jeasur pursuant to SA 002.
+9. No national institution, office, facility, personnel, unit, operation, asset, or record shall be transferred
+from Imperial Government control to the Provincial Government of Velandor on the basis of SA 002.
+10. The administrative arrangement under SA 001 shall remain operative insofar as it is not inconsistent
+with the Constitution and until lawfully modified by a valid subsequent measure.
+
+
+11. Nothing in this Decision prevents the Imperial Assembly from initiating a new territorial measure in
+accordance with the Constitution.
+12. No universal referendum or unanimous-consent requirement is declared by this Decision; any
+additional consultation or plebiscite requirement must be grounded in applicable Imperial Law or
+another controlling constitutional provision.
+SO ORDERED.
+
+EN BANC VOTING RECORD
+The following voting record reflects the positions supplied for this simulated proceeding. It is a record of the
+fictional deliberation, not evidence of actual signatures or a real-world judicial act.
+
+Justice
+
+Position on complete nullification
+
+Vote
+
+Marcus Aurelius
+
+Ponencia; declares all of SA 002
+unconstitutional
+
+FOR
+
+Zhuge Liang
+
+Concurs with ponencia
+
+FOR
+
+Robert Greene
+
+Concurs with ponencia
+
+FOR
+
+Niccolo Machiavelli
+
+Concurs with ponencia
+
+FOR
+
+Gabriel Estomago
+
+Concurring opinion; supports
+invalidation
+
+FOR
+
+Jay Britney Balbin, C.J.
+
+Separate opinion; rejects wholestatute nullification, supports
+prohibition pending compliance
+
+AGAINST
+
+Andrea Estomago
+
+Partial concurrence; would
+invalidate or suspend only
+conversion clause and preserve
+severable provisions
+
+AGAINST
+
+Jeaya Brielle Balbin
+
+Dissent; would uphold SA 002
+subject to conditions precedent
+
+AGAINST
+
+
+Ronjie Estomago
+
+Dissent; would dismiss or issue
+declaratory guidance, not nullify
+Act
+
+AGAINST
+
+Result: 5–4 in favor of the ponencia’s remedy of declaring SA 002 wholly unconstitutional and void. The
+four opposing Justices do not all share the same rationale or proposed remedy.
+
+OPINIONS OF THE JUSTICES
+I. OPINION OF JUSTICE MARCUS AURELIUS
+Justice Marcus Aurelius, as ponente, concludes that the Imperial Assembly possesses authority to
+reorganize territorial units but must exercise that authority subject to Article XIX, Section 4(a). He regards
+the boundary requirement as constitutive of a legally cognizable municipal territory. In his view, a
+municipality cannot acquire legal jurisdiction without fixed, published, and Souverion-approved boundaries.
+The ponente rejects the proposition that Jeasur’s status as a Special Territory under SA 001 makes it
+permanently immune from legislative conversion. The designation is a statutory arrangement, not an
+entrenched constitutional category. Nevertheless, the Assembly’s power to alter that arrangement does not
+permit it to bypass the Constitution.
+Justice Marcus distinguishes the Souverion’s veto power from the Souverion’s boundary-approval function.
+The veto override may permit a bill to become law under Article VI, Section 7(D), but it does not dispense
+with the separate requirement under Article XIX, Section 4(a).
+He further holds that neither a referendum nor unanimous consent is universally required by the
+Constitution. The consultation evidence is inconclusive and does not support a definitive finding either way.
+The constitutional defect lies instead in the legal effect of Section 3 of SA 002, which purports to convert
+Jeasur before the boundary requirements have been completed.
+Finally, Justice Marcus finds the conversion provision inseparable from the Act’s central purpose. The later
+administrative safeguards cannot preserve a statute whose operative conversion clause is constitutionally
+defective. He therefore votes to declare all of SA 002 null and void.
+
+II. CONCURRING OPINION OF JUSTICE ZHUGE LIANG
+Justice Zhuge Liang concurs in the ponencia. He agrees that the Imperial Assembly has authority to create
+or modify territorial units, but that authority must be exercised within the constitutional framework. Article
+XIX, Section 4(a) requires boundaries to be fixed, published in the official Bristevia Atlas and Map, and
+approved by the Souverion.
+For Justice Zhuge, the boundary requirement is not an ornamental formality. A municipal government must
+know the territory over which it exercises jurisdiction. Converting a territory before its boundaries are
+constitutionally settled is analogous to constructing a house before the land has been properly surveyed:
+the legal foundation of the new unit remains uncertain.
+He further agrees that SA 001 remains the operative administrative arrangement if SA 002 is invalidated,
+and that the Assembly may pursue a new conversion measure after constitutional compliance. He does not
+find a universal referendum requirement. He votes to declare SA 002 unconstitutional, null, and void.
+
+
+III. CONCURRING OPINION OF JUSTICE ROBERT GREENE
+Justice Robert Greene concurs with Justice Marcus Aurelius. He emphasizes that the Imperial Assembly’s
+territorial authority and the Souverion’s constitutional boundary-approval role are distinct powers that must
+both be respected.
+In his view, the veto override does not erase or absorb the Souverion’s separate function under Article XIX,
+Section 4(a). The constitutional scheme requires both a valid legislative measure and compliance with the
+official boundary process. A statute that leaves the territorial limits unresolved while purporting to effect
+conversion creates uncertainty as to the jurisdiction and authority of the proposed municipal government.
+Justice Greene therefore agrees that SA 002 cannot stand and votes to declare it unconstitutional and void.
+
+IV. CONCURRING OPINION OF JUSTICE NICCOLO
+MACHIAVELLI
+Justice Niccolo Machiavelli concurs in the result and reasoning of the ponencia. He stresses that uncertain
+territorial borders invite faction, overlapping claims, and disputes over governmental authority.
+He rejects the claim that every territorial conversion must be submitted to a referendum. The Constitution,
+as presented in this case, does not impose a universal plebiscite requirement. The controlling constitutional
+safeguard is Article XIX, Section 4(a), which requires the boundaries to be fixed, published, and approved
+by the Souverion.
+Justice Machiavelli also relies on the constitutional principle that the Souverion’s boundary-approval role
+cannot be treated as having been satisfied merely because the Assembly overrode a legislative veto. He
+votes to declare SA 002 void.
+
+V. CONCURRING OPINION OF JUSTICE GABRIEL ESTOMAGO
+Justice Gabriel Estomago agrees that the Assembly has constitutional authority to reorganize territorial
+units and that the Special Territory designation under SA 001 is statutory rather than permanently
+entrenched.
+He regards the boundaries of a territorial unit as constitutive of its jurisdiction, not as a mere administrative
+detail. Section 11 of SA 002, which delays administrative transfer until specified conditions are met, cannot
+cure a defect in the legal creation or conversion of the municipality if Section 3 already purports to effect
+that conversion.
+He further agrees that the Souverion’s boundary-approval function is distinct from the veto-override process
+and that no universal referendum requirement appears in the Constitution. He votes to declare SA 002
+unconstitutional.
+
+VI. SEPARATE OPINION OF CHIEF JUSTICE JAY BRITNEY
+BALBIN
+Chief Justice Jay Britney Balbin agrees with the ponencia on several foundational propositions: the Imperial
+Assembly has authority to reorganize territorial units; Article XIX, Section 4(a) is mandatory; Jeasur cannot
+exercise municipal jurisdiction before the boundaries are fixed, published, and approved; the Souverion’s
+
+
+boundary-approval function is distinct from the legislative veto; and the Constitution does not establish a
+universal referendum or unanimity requirement.
+The Chief Justice, however, disagrees with declaring the entirety of SA 002 unconstitutional. In her view,
+Article XIX, Section 4(a) does not expressly state that the boundary process must be completed before the
+Assembly passes a law authorizing a future conversion. The Constitution requires boundaries to be fixed,
+published, and approved, but does not expressly prescribe that this must occur before legislative
+enactment.
+She reads Sections 4 and 11 of SA 002 as supporting a conditional construction: Section 3 should not be
+understood to confer immediate municipal jurisdiction, and no actual transfer of administrative authority
+may occur until the constitutional boundary process and statutory conditions precedent are complete.
+The Chief Justice distinguishes three stages: (1) legislative authorization of a future conversion; (2) the
+legal effectiveness of the conversion as a territorial unit; and (3) the actual transfer and exercise of local
+administrative authority. In her view, the Act can be preserved by construing it so that the latter stages
+cannot occur until Article XIX, Section 4(a) is satisfied.
+She also gives weight to Section 15’s severability clause and to the Act’s preparatory provisions, which may
+serve legitimate purposes even before transfer. The proper remedy, in her view, is declaratory and
+prohibitory relief preventing Velandor from exercising municipal authority until compliance, while preserving
+the remainder of SA 002 to the extent constitutionally operable.
+The Chief Justice therefore votes AGAINST the ponencia’s remedy of wholly nullifying SA 002. She would
+partly grant the petition by declaring that no municipal jurisdiction or administrative transfer may occur until
+the constitutional boundary requirements and statutory conditions precedent are fulfilled.
+
+VII. PARTIAL CONCURRENCE AND DISSENT OF JUSTICE
+ANDREA ESTOMAGO
+Justice Andrea Estomago agrees that the Assembly possesses territorial legislative authority, that Article
+XIX, Section 4(a) is mandatory, and that no municipal jurisdiction may be exercised before the boundaries
+are fixed, published, and approved by the Souverion. She also agrees that the veto override does not
+displace the Souverion’s separate boundary-approval role and that the Constitution does not impose a
+universal referendum requirement.
+She disagrees, however, with the decision to invalidate the entire Act. In her view, the constitutional defect,
+if any, is confined to Section 3 to the extent that it purports to effect an immediate conversion before the
+boundary process is complete. The other provisions—including the transition, fiscal assessment, nationalfunction protections, reporting, and consultation safeguards—can remain operative without conferring
+municipal jurisdiction.
+Justice Andrea invokes the severability principle reflected in Section 15 of SA 002. She reasons that the
+Court should preserve constitutionally operable provisions rather than nullify the whole statute when a
+narrower remedy is available. She would declare Section 3 inoperative or conditionally suspended until
+Article XIX, Section 4(a) is satisfied, while preserving the remaining provisions insofar as they can function
+independently.
+She also cautions against turning the Court’s discussion of a ten-stage territorial conversion process into a
+binding procedural code. The Constitution expressly requires certain steps, including legislative authority
+and the official boundary process. Additional detailed assessments, consultations, fiscal studies, and
+transition mechanisms may be prudent safeguards or may be required by Imperial Law, but the Court
+
+
+should not present every recommended administrative step as if it were expressly commanded by the
+Constitution.
+Justice Andrea further notes that future litigation concerning the veto override should be supported by
+certified voting records, membership rolls, quorum information, and a clear denominator. She does not
+consider the present record sufficient to resolve the two-thirds denominator issue.
+Her vote is to CONCUR IN THE JUDGMENT IN PART and DISSENT IN PART from the wholesale
+nullification of SA 002. She supports prohibiting municipal jurisdiction until constitutional compliance but
+would preserve severable provisions.
+
+VIII. DISSENTING OPINION OF JUSTICE JEAYA BRIELLE
+BALBIN
+Justice Jeaya Brielle Balbin dissents. She agrees that the Imperial Assembly has authority to convert
+Jeasur and that the Special Territory designation is not a permanent constitutional bar to territorial
+reorganization. She also agrees that Article XIX, Section 4(a) requires the boundaries to be fixed,
+published, and approved by the Souverion.
+Her disagreement concerns timing and remedy. Article XIX, Section 4(a) regulates the boundaries of
+territorial units; it does not expressly state that boundary approval must precede the passage or enactment
+of a law authorizing conversion. SA 002, Sections 4 and 11, expressly contemplate completion of the
+territorial process and other safeguards before administrative transfer.
+Justice Jeaya reads the Act as a conditional legislative measure rather than an immediate grant of
+municipal jurisdiction. On that construction, no constitutional violation has yet occurred merely because the
+statute authorizes a future conversion whose implementation is deferred until the required steps are
+complete.
+She considers the majority’s sequencing rule to add words to the Constitution. In her view, the proper
+course is to uphold SA 002 while making clear that Velandor may not exercise municipal authority until the
+boundaries have been fixed, published, and approved and the statutory conditions precedent have been
+fulfilled.
+She rejects a universal referendum or unanimity requirement and does not regard the inconclusive
+consultation record as a sufficient basis for invalidation. She would deny the prayer to declare SA 002
+unconstitutional, while recognizing that premature implementation would remain subject to judicial
+prohibition.
+Justice Jeaya votes AGAINST complete nullification and would uphold SA 002 subject to strict compliance
+before any municipal jurisdiction or administrative transfer.
+
+IX. DISSENTING OPINION OF JUSTICE RONJIE ESTOMAGO
+Justice Ronjie Estomago dissents. He emphasizes that Article XIX, Section 2, places the creation,
+modification, or abolition of territorial units exclusively within the authority of the Imperial Assembly. Article
+XIX, Section 4(a) requires territorial boundaries to be fixed, published, and approved, but does not
+expressly state that those acts must precede enactment of legislation authorizing a future conversion.
+Justice Ronjie reads Section 11 of SA 002 as a direct prohibition against premature transfer. Because the
+Act makes actual administrative transfer conditional on completion of the territorial, fiscal, and transition
+
+
+requirements, he finds no basis on the record to conclude that Velandor has already lawfully assumed
+municipal jurisdiction.
+He considers the petition’s demand for wholesale nullification premature. The dispute may be resolved by
+declaring the governing constitutional requirements and prohibiting any exercise of municipal authority
+before compliance. A court should not invalidate a statute where a reasonable construction preserves its
+constitutionality and where the alleged constitutional defect may be avoided by enforcing the Act’s own
+conditions precedent.
+Justice Ronjie also observes that the override votes satisfy two-thirds if the denominator is the members
+voting: 164 of 245 in the Domus Curialum and 20 of 30 in the Magnum Consilium. He acknowledges that
+the constitutional text does not expressly resolve the denominator question and that certified records would
+be preferable, but he does not find the override independently invalid on the information before the
+Tribunal.
+He rejects a universal referendum or unanimity requirement. In his view, the majority’s pre-enactment
+sequencing requirement is not stated in the Constitution and risks judicially legislating a procedure that the
+constitutional text does not prescribe.
+Justice Ronjie would dismiss the prayer for nullification or issue declaratory guidance that no transfer or
+exercise of municipal jurisdiction may occur until Article XIX, Section 4(a) and Section 11 of SA 002 are
+satisfied. He votes AGAINST the ponencia.
+
+PROCEDURAL GUIDE: CONSTITUTIONAL
+STEPS FOR TERRITORIAL CONVERSION
+The following summarizes the constitutional framework discussed in the opinions. It distinguishes express
+constitutional requirements from implementation safeguards that may arise under Imperial Law. It is not an
+independent statute or a separate holding that every listed administrative step is constitutionally mandatory.
+13. Initiation by the Imperial Assembly. Laws are initiated exclusively by the Assembly (Article VI,
+Section 6). A legislative petition or proposal may prompt consideration but does not itself convert a
+territory.
+14. Legislative consideration and passage. The bill must comply with Article VI, including the required
+readings, committee action, inter-house process, enrollment, and recorded vote, subject to
+applicable exceptions and rules.
+15. Presentation to the Souverion. A bill passed by both Houses is presented to the Souverion. If
+vetoed, the override mechanism in Article VI, Section 7(D), may be invoked, with the required twothirds approval of both Houses voting separately.
+16. Territorial description. The boundaries of the proposed territorial unit must be fixed. A technically
+ascertainable description should identify the perimeter and included/excluded areas.
+17. Official publication and Souverion approval. Under Article XIX, Section 4(a), the boundaries must be
+published in the official Bristevia Atlas and Map and approved by the Souverion.
+18. Administrative and fiscal preparation. The Local Government Code and other Imperial Laws may
+require assessment of staffing, public services, revenues, expenditures, assets, liabilities, and
+administrative capacity. These details are not all separately enumerated in Article XIX, Section 4(a).
+
+
+19. Transition and implementation. Any transfer of functions, personnel, assets, records, or facilities
+must have lawful authority and must preserve national functions and constitutional rights.
+20. Judicial review. Government action remains reviewable by the Supreme Tribunal for conformity with
+the Constitution, including in territorial and jurisdictional disputes.
+
+IMPORTANT LIMITATIONS OF THIS CASE
+REPORT
+·
+
+This is a fictional Bristevia case prepared from the constitutional text and the case positions
+developed in the project conversation. It is not a real SCRA report, a Philippine Supreme Court
+decision, or a real-world legal authority.
+
+·
+
+The exact full text of SA 002 and the original petition were not available as separately retrievable
+source files during preparation of this consolidated report. The factual and statutory summaries are
+therefore limited to the established case record summarized in the project discussion; no additional
+facts have been invented.
+
+·
+
+The date of decision is presented as December 2026 for reporter-style formatting. No exact
+promulgation date, vote date, or official publication date was established in the record.
+
+·
+
+The vote count is recorded as 5–4 on the specific question of declaring the entire SA 002 void. The
+Chief Justice and Justice Andrea support substantial protective relief but oppose whole-statute
+nullification; their votes must not be described as votes for the ponencia’s complete remedy.
+
+·
+
+The Constitution’s Article VI, Section 7(D) does not expressly state in the supplied text whether the
+two-thirds denominator is all members or members voting. The report does not resolve that
+ambiguity.
+
+·
+
+The Tribunal’s detailed procedural guide is explanatory. It must not be mistaken for a set of
+promulgated Rules of Court or a complete Local Government Code.
+
+CONSTITUTIONAL PROVISIONS REFERRED
+TO
+·
+
+Article I — Sovereignty and the Imperial State.
+
+·
+
+Article II, Sections 2, 3, 4, 6, and 7 — Constitutional limitations on royal authority, sovereignty, public
+welfare, separation of powers, and constitutional supremacy.
+
+·
+
+Article III, Sections 1–3 — Imperial Bill of Rights.
+
+·
+
+Article VI, Sections 6–8 and 11–12 — Legislative authority, lawmaking procedure, veto override,
+inquiries in aid of legislation, and protection of Crown sovereignty.
+
+·
+
+Article VII, Sections 1–3 — Imperial Executive and constitutional powers of the Souverion.
+
+·
+
+Article VIII, Sections 3–5, 8–11, and 14 — En banc decisions, judicial power, jurisdiction, rules,
+constitutional review, and form of decisions.
+
+
+·
+
+Article IX, Sections 1–3, 7, 9, and 10 — Local government structure and territorial creation authority.
+
+·
+
+Article XIX, Sections 1–6 — Territorial integrity, territorial subdivisions, boundaries, disputes, and
+administration.
+
+·
+
+Article XX, Sections 1, 5, and 6 — Constitutional supremacy, supplementary legislation, and
+continuity of existing laws.
+END OF CASE REPORT
+</pre>
+
+<pre class="law" hidden data-no="ST-ADM-2026-003" data-title="Imperial Civil Service Commission v. Cortez" data-status="">
+IMPERIAL REALM OF BRISTEVIA
+SUPREME TRIBUNAL
+EN BANC
+SUPREME TRIBUNAL RULING AND ADJUDICATION
+FINAL STRA — APPROVED AND PROMULGATED
+IMPERIAL CIVIL SERVICE COMMISSION,
+Petitioner,
+— versus —
+DIRECTOR RAFAEL CORTEZ,
+Respondent.
+Supreme Tribunal Case No. ST-ADM-2026-003
+SCA Case No. CA-ADM-2026-001
+Regional Court Case No. RC-ADM-2026-001
+FINAL STATUS IN THE BRISTEVIA SIMULATION
+APPROVED EN BANC BY A VOTE OF 8–1. PROMULGATED FOR PURPOSES OF THIS SIMULATED
+JUDICIAL RECORD
+ON 14 DECEMBER 2026. This is a fictional Bristevian judicial proceeding and is not a real-world court
+judgment.
+FINAL DISPOSITION: PETITION DENIED; SCA DECISION AFFIRMED; DISMISSAL WITHOUT
+PREJUDICE.
+BRISTEVIA SUPREME TRIBUNAL • ST-ADM-2026-003 • FINAL STRA Page 1I. CASE IDENTIFICATION
+AND NATURE OF THE PROCEEDING
+This case concerns a Petition for Further Review filed by the Imperial Civil Service Commission (ICSC)
+challenging the
+Special Court of Appeals' affirmance of the Regional Court's dismissal, without prejudice, of the ICSC
+action against
+Director Rafael Cortez.
+The controversy arises from allegations that Cortez caused fifteen career civil servants to be dismissed
+after they refused
+to participate in partisan political activity during an election period. The petition raises questions concerning
+first-instance subject-matter jurisdiction, the constitutional jurisdiction of the Supreme Tribunal over cases
+involving
+
+
+misconduct of high officials, exhaustion of administrative remedies, severance, temporary protective relief,
+and the legal
+effect of a dismissal without prejudice.
+II. FACTS AND PROCEDURAL HISTORY
+The ICSC alleged that Director Rafael Cortez dismissed fifteen career civil servants because they refused
+to engage in
+partisan political activity during an election period. It characterized the alleged conduct as grave
+misconduct, abuse of
+authority, unlawful dismissal, and violations of civil-service protections.
+At the time the ICSC commenced its action before the Regional Court, the ICSC administrative
+investigation remained
+incomplete and no final Commission resolution had issued. The ICSC nevertheless sought judicial relief.
+The Regional Court dismissed the action without prejudice because the ICSC did not establish an Imperial
+law or
+official jurisdiction schedule conferring original subject-matter jurisdiction upon that court over the action.
+The Regional
+Court also denied the requested Temporary Protective Order (TPO) and declined to sever the claims.
+The ICSC appealed. The Special Court of Appeals, in a decision dated 13 December 2026 for purposes of
+this
+simulation, denied the appeal and affirmed the Regional Court's dismissal without prejudice, denial of
+severance, and
+denial of temporary protective relief without prejudice to a proper application before a competent forum.
+The SCA Clerk's Supplemental Authentication Report, as described in the simulated record, establishes the
+operative
+disposition and the reported date of the SCA decision. It does not establish the individual panel members'
+identities or
+votes, an official docket-entry number, exact dates of receipt by the parties, or the physical original and
+signatures. This
+Tribunal does not invent those missing SCA particulars.
+The ICSC thereafter sought further review before this Supreme Tribunal. The matter was considered En
+Banc. Justice
+Zhuge Liang served as Ponente. The participating Justices expressed their positions as recorded in Part VII
+of this
+Decision.
+III. QUESTIONS PRESENTED
+
+
+• Whether the Supreme Tribunal may review the SCA disposition where the jurisdiction of the Regional
+Court is in
+issue.
+• Whether the ICSC established original subject-matter jurisdiction of the Regional Court.
+• Whether Article XII, Section 4 applies if Cortez is a high official and the proceeding involves misconduct.
+• Whether the incomplete ICSC administrative investigation automatically barred judicial proceedings.
+• Whether severance could cure the asserted jurisdictional defect.
+• Whether the denial of temporary protective relief should be disturbed.
+• Whether dismissal without prejudice adjudicates the merits, validates the dismissals, or exonerates
+Cortez.
+IV. GOVERNING CONSTITUTIONAL AND PROCEDURAL PROVISIONS
+A. Constitution
+• Article VIII, Section 5(B)(3): The Supreme Tribunal may review cases in which the jurisdiction of any lower
+court or
+tribunal is in issue.
+BRISTEVIA SUPREME TRIBUNAL • ST-ADM-2026-003 • FINAL STRA Page 2• Article VIII, Section 5(B)
+(5): The Supreme Tribunal may review cases in which only an error or question of law is
+involved.
+• Article VIII, Section 10: Regional Courts serve as courts of first instance, with decisions appealable to the
+Special
+Courts of Appeals.
+• Article VIII, Section 14: Judicial decisions must clearly and distinctly state the facts and law upon which
+they are
+founded.
+• Article XII, Section 4: The Supreme Tribunal shall have jurisdiction over cases involving misconduct,
+impeachment,
+or suspension of high officials.
+• Article XIII, Part A, Section 4: Constitutional Commissions decide cases within sixty days of submission;
+Commission decisions may be reviewed by the Supreme Tribunal through certiorari within thirty days from
+notice.
+• Article XIII, Part B, Section 3: No civil servant shall be removed or suspended except for lawful cause;
+officers and
+employees must remain non-partisan in political matters.
+
+
+• Article XIII, Part B, Section 4: The ICSC establishes a career service founded on integrity and merit and
+promotes
+efficiency, courtesy, and accountability.
+B. Rules of Tribunal
+• Rule 11: Subject matters, territorial authority, and monetary or other limits of first-instance courts are fixed
+by
+Imperial law or an official jurisdiction schedule.
+• Rule 12: The Rules do not enlarge the Supreme Tribunal's constitutional jurisdiction.
+• Rule 23: A temporary protective order may issue where serious harm may occur before decision, subject
+to a fair
+opportunity for the affected party to challenge it.
+• Rules 49–51: A decision of a Special Court of Appeals may reach the Supreme Tribunal only when the
+Constitution or
+Bristevian law permits review.
+• Rules 54D–54E: The Ponente circulates the proposed decision, the Justices deliberate, and the decision
+becomes the
+Tribunal's decision only upon the required concurrence.
+• Rules 54F–54G: After approval, the decision is transmitted to the Clerk for official recording,
+authentication,
+promulgation, service, and publication.
+• Rule 55: An En Banc decision is reached by the majority of Justices who actually participated in
+deliberations and
+voted.
+• Rule 57: The official record shall show the result and the votes of participating Justices.
+• Rule 58: A final Supreme Tribunal decision is conclusive within the Bristevian judicial system; no
+reconsideration or
+further appeal is allowed.
+V. RULING AND REASONS
+A. The Supreme Tribunal may review the jurisdictional question.
+The petition challenges the Regional Court's authority to hear the underlying action. Article VIII, Section
+5(B)(3)
+expressly permits Supreme Tribunal review where the jurisdiction of a lower court or tribunal is in issue. The
+petition
+
+
+therefore presents a question within the Tribunal's review authority, subject to the Constitution and valid
+Imperial law.
+B. The ICSC did not establish the Regional Court's original subject-matter jurisdiction.
+Rule 11 requires first-instance subject-matter jurisdiction to be fixed by Imperial law or an official jurisdiction
+schedule.
+The ICSC did not identify a law or schedule assigning this particular action to the Regional Court. The
+designation of
+Regional Courts as courts of first instance under Article VIII, Section 10 does not confer unlimited
+jurisdiction over
+every subject matter.
+The failure is not cured by the general procedural Rules. Rule 12 confirms that the Rules cannot enlarge
+constitutional
+jurisdiction, and Rule 11 requires a positive legal basis for the first-instance court's authority. On the record
+presented,
+BRISTEVIA SUPREME TRIBUNAL • ST-ADM-2026-003 • FINAL STRA Page 3the Regional Court's original
+subject-matter jurisdiction was not established.
+C. Article XII, Section 4 is operative, but Cortez's status as a high official was not
+established.
+Article XII, Section 4 expressly grants the Supreme Tribunal jurisdiction over cases involving misconduct,
+impeachment, or suspension of high officials. The provision must be given practical effect. If Cortez is
+legally classified
+as a high official and the proceeding is within the provision's scope, the constitutional allocation to the
+Supreme Tribunal
+must be respected.
+The record, however, does not establish Cortez's appointment, rank, statutory classification, or other facts
+sufficient to
+show that he is a high official. The title “Director,” standing alone, does not prove constitutional status. The
+record also
+does not establish the precise legal character and procedural footing necessary to treat the dismissed
+Regional Court
+action as an original action properly instituted before this Tribunal.
+Article XII, Section 4 does not retroactively confer jurisdiction upon the Regional Court. It does not
+automatically
+convert the Regional Court action into an original action before this Tribunal, nor does it authorize automatic
+transfer. A
+
+
+proceeding before the constitutionally competent forum must be properly instituted and supported by facts
+establishing
+jurisdiction.
+D. No universal exhaustion bar is established.
+The ICSC investigation was incomplete when the Regional Court action began. That circumstance is
+relevant to the
+procedural posture, but the Constitution and Rules before this Tribunal do not establish a universal rule
+barring every
+independent judicial action until the ICSC issues a final administrative resolution.
+Article XIII, Part A, Section 4's thirty-day period runs from notice of a Commission decision for purposes of
+certiorari
+review of that Commission decision. It is not a deadline for review of an SCA decision by this Tribunal. The
+Court does
+not transpose that period to a different procedural setting.
+E. Severance cannot cure lack of subject-matter jurisdiction.
+Severance may assist orderly adjudication where a court already possesses jurisdiction. It cannot create
+subject-matter
+jurisdiction where none has been established. The denial of severance is therefore affirmed.
+F. The denial of temporary protective relief is without prejudice.
+Rule 23 permits temporary protective relief when serious harm to a person, property, or important right may
+occur
+before the case is decided. Such relief is ancillary to a proceeding before a competent forum and cannot
+itself create
+jurisdiction.
+The record's assertions concerning vacant positions or reassignment do not conclusively establish that no
+continuing
+harm exists. Conversely, the record is insufficient for this Tribunal to direct issuance of a TPO. The denial is
+affirmed
+without prejudice to a properly supported application before a competent forum, where evidence of ongoing
+harm,
+urgency, and fairness can be assessed and the affected party can be heard.
+G. The dismissal does not decide the merits or exonerate Cortez.
+The dismissal without prejudice is procedural and jurisdictional. It does not establish that the dismissals
+were lawful,
+
+
+that partisan political activity was properly demanded, that Cortez committed no misconduct, or that the
+fifteen
+employees have no enforceable rights. It is not an exoneration. The underlying allegations remain
+unresolved.
+H. Timeliness and limits of the record.
+The simulated SCA authentication report does not establish exact receipt dates by the parties. This
+Decision therefore
+makes no unsupported finding concerning the timeliness of the Petition for Further Review. The simulated
+official
+docket and service records govern any such procedural certification. No unverified SCA panel names,
+individual votes,
+signatures, or docket-entry number are supplied in this Decision.
+BRISTEVIA SUPREME TRIBUNAL • ST-ADM-2026-003 • FINAL STRA Page 4VI. FINAL DISPOSITION
+WHEREFORE, the Petition for Further Review is DENIED. The decision of the Special Court of Appeals
+affirming the Regional Court's dismissal of the ICSC action WITHOUT PREJUDICE is AFFIRMED,
+subject to the clarifications in this Decision concerning Article XII, Section 4; the absence of a universal
+exhaustion bar; the inability of severance to cure subject-matter jurisdiction; and the availability of a
+properly supported application for temporary protective relief before a competent forum.
+Nothing in this Decision adjudicates the merits of the allegations against Director Rafael Cortez or the
+legality of the
+employment actions affecting the fifteen career civil servants. No finding of guilt, innocence, lawfulness, or
+exoneration
+is made.
+SO ORDERED.
+VII. EN BANC VOTE AND SEPARATE OPINIONS
+The participating Justices' positions were recorded in the simulated En Banc roll-call as follows. The
+majority approved
+the disposition stated in Part VI.
+Participating Justice Recorded vote
+Chief Justice Jaybritney AFFIRM — concurrence in result with constitutional clarification
+Justice Zhuge Liang, Ponente AFFIRM — proposed majority disposition
+Justice Marcus Aurelius AFFIRM
+Justice Robert Greene AFFIRM
+
+
+Justice Niccolo Machiavelli AFFIRM
+Justice Andrea Estomago AFFIRM
+Justice Ronjie Estomago AFFIRM
+Justice Gabriel AFFIRM
+Justice Jeaya DISSENT IN PART
+Result: 8 votes to affirm the proposed disposition; 1 dissent in part. The vote satisfies Rule 55's majority
+requirement for the participating Justices in this simulation.
+A. Chief Justice Jaybritney — Concurrence in the Result
+I concur in the result, subject to the constitutional clarification. Article XII, Section 4 is an operative grant of
+jurisdiction
+to this Tribunal in cases involving misconduct, impeachment, or suspension of high officials. If Cortez is
+established to
+be a high official and the proceeding falls within that provision, the constitutional allocation must have
+practical effect.
+The title “Director” alone does not establish that status. Nor does the provision retroactively confer
+jurisdiction on the
+Regional Court or automatically transform the dismissed action into an original case here. The party
+invoking
+jurisdiction must establish the facts and comply with the proper procedural vehicle. I therefore concur in
+denying review
+and affirming dismissal without prejudice, while emphasizing that no merits question has been decided.
+B. Justice Marcus Aurelius — Concurrence
+I concur. Constitutional jurisdiction must be established by the text and the record, not by inference from an
+official's
+title. The record does not prove that Cortez is a high official within Article XII, Section 4. At the same time,
+the ICSC
+did not identify the Imperial law or official jurisdiction schedule required by Rule 11 to place this action within
+the
+Regional Court's original jurisdiction. The Court must not invent jurisdiction for either forum. Dismissal
+without
+prejudice preserves access to a competent forum without deciding the underlying allegations.
+BRISTEVIA SUPREME TRIBUNAL • ST-ADM-2026-003 • FINAL STRA Page 5C. Justice Robert Greene
+— Concurrence
+
+
+I concur in the result. Even if Cortez ultimately proves to be a high official, the Regional Court filing does not
+thereby
+become an original action before the Supreme Tribunal. A constitutional forum must be invoked through a
+procedurally
+proper case supported by the necessary facts. The SCA supplemental report establishes the operative
+disposition for this
+simulation but does not establish unreported panel identities, individual votes, signatures, docket-entry
+details, or exact
+receipt dates. The Court should not fill those gaps by assumption. The dismissal is not an exoneration, and
+the unfinished
+Commission investigation does not establish a universal exhaustion bar.
+D. Justice Niccolo Machiavelli — Concurrence
+I concur. Article XII, Section 4 is a genuine constitutional allocation, but its application depends on proof
+that the
+respondent is a high official and that the case is one involving misconduct, impeachment, or suspension
+within the
+provision. Rule 12 prevents procedural rules from enlarging constitutional jurisdiction, and Rule 11 requires
+first-instance jurisdiction to be fixed by Imperial law or an official schedule. Neither the Court nor the parties
+may
+bridge that gap through assumption. The proper result is affirmance without prejudice.
+E. Justice Andrea Estomago — Concurrence
+I concur. Review jurisdiction in this Tribunal over a question concerning a lower court's jurisdiction is distinct
+from the
+Regional Court's original jurisdiction over the underlying action. Article XII, Section 4 must be examined if
+the evidence
+establishes that Cortez is a high official and that the case falls within its terms. If so, the constitutional forum
+must be
+respected; there is, however, no automatic transfer of the Regional Court case. Rule 11 controls the failure
+to establish
+Regional Court jurisdiction. There is no universal exhaustion rule on the materials before us. Severance
+cannot cure
+subject-matter jurisdiction. Temporary relief remains available, upon evidence, before a competent forum.
+The
+disposition does not exonerate Cortez or resolve the employees' claims.
+F. Justice Ronjie Estomago — Concurrence
+
+
+I concur. The constitutional text directs attention to the Supreme Tribunal if Cortez is a high official and the
+action is
+within Article XII, Section 4. If he is not, the proper forum must be identified under the applicable Imperial
+law and
+jurisdiction schedule. The present record proves neither proposition. The Regional Court's original
+jurisdiction was not
+established. The Court should not decide the merits or imply that the administrative investigation's
+incompleteness
+automatically bars all judicial relief. Dismissal without prejudice is the legally restrained disposition.
+G. Justice Gabriel — Concurrence
+I concur. Article XII, Section 4 grants jurisdiction to the Supreme Tribunal; it does not grant original
+jurisdiction to the
+Regional Court. The word “Director” is a title, not proof of constitutional classification as a high official. The
+supplemental SCA report establishes only the operative disposition stated in it; it does not establish matters
+it expressly
+leaves unverified. There is no universal exhaustion rule shown by the Constitution or Rules. The dismissal
+without
+prejudice decides no merits issue and is not an exoneration.
+H. Justice Jeaya — Dissent in Part
+I respectfully dissent in part. I agree that the Constitution and Rules do not establish a universal exhaustion
+bar, that the
+thirty-day certiorari period in Article XIII, Part A, Section 4 applies to review of Commission decisions rather
+than being
+mechanically applied to SCA-to-Tribunal review, and that the supplemental authentication report has limited
+evidentiary
+reach. I also agree that no conclusion on the merits or exoneration is warranted.
+I disagree with affirming dismissal on the present record. Article XII, Section 4 requires an actual inquiry
+into Cortez's
+legal status. The record's failure to identify his rank or appointment should prompt a focused determination
+rather than a
+final appellate disposition that leaves the constitutional issue unresolved. The Regional Court dismissed
+because the
+ICSC did not establish jurisdiction; the record does not show that the court made a sufficiently reasoned
+determination
+of whether jurisdiction exists under the applicable Imperial law or official schedule. I would remand for an
+express
+
+
+determination of that question.
+I would also set aside the denial of temporary protective relief and remand for a focused evidentiary
+hearing, to be
+conducted only after the competent forum is identified. Assertions concerning vacancies or reassignment
+do not
+conclusively negate continuing salary, employment-status, or security-of-tenure harm. The court with
+jurisdiction should
+BRISTEVIA SUPREME TRIBUNAL • ST-ADM-2026-003 • FINAL STRA Page 6hear evidence and permit
+Cortez a fair opportunity to challenge the requested relief.
+I would therefore GRANT the petition in part, REVERSE the affirmance in part, and REMAND for: (1) a
+determination
+of Cortez's status under Article XII, Section 4; (2) an express determination of Regional Court jurisdiction
+under the
+applicable Imperial law or official jurisdiction schedule; and (3) if a competent forum is established, a
+focused
+evidentiary hearing on interim protective relief. I would preserve the rule that none of these proceedings
+decides the
+merits or exonerates either party.
+VIII. PROMULGATION, FINALITY, AND CLERK'S RECORD
+For purposes of this Bristevia simulation, the decision approved En Banc by the recorded 8–1 vote is
+promulgated on 14
+December 2026. This simulated promulgation date is adopted for completion of the fictional judicial record.
+The
+decision is final within the Bristevian judicial system under Rule 58, and no motion for reconsideration or
+further appeal
+lies before the Supreme Tribunal.
+The Clerk's administrative recording particulars are assigned below for this simulation. They do not purport
+to reproduce
+an actual real-world court docket or official seal.
+Clerk's record item Simulated entry
+Decision status APPROVED EN BANC AND PROMULGATED
+Vote 8–1
+Date of promulgation 14 December 2026
+Simulated promulgation entry ST-ADM-2026-003 / EN BANC / PROMULGATION 2026-12-14
+
+
+Service status Directed to be served on ICSC and Director Rafael Cortez / counsel
+Publication status For inclusion in the Bristevian Supreme Tribunal's simulated official reports
+Clerk's authentication Simulated Clerk's certification by this consolidated instrument
+BY ORDER OF THE SUPREME TRIBUNAL EN BANC
+CHIEF JUSTICE JAYBRITNEY
+Chief Justice, Supreme Tribunal of Bristevia
+For purposes of the Bristevia judicial simulation
+JUSTICE ZHUGE LIANG
+Ponente
+CLERK OF THE SUPREME TRIBUNAL
+Simulated certification and promulgation record
+END OF FINAL STRA
+BRISTEVIA SUPREME TRIBUNAL • ST-ADM-2026-003 • FINAL STRA Page 7
+</pre>
+
+<pre class="law" hidden data-no="Case No. ST-2026-04" data-title="Gregory v. Balbin" data-status="">
+IMPERIAL REALM OF BRISTEVIA | SUPREME TRIBUNAL
+
+IMPERIAL REALM OF BRISTEVIA
+SUPREME TRIBUNAL
+EN BANC
+
+SMITH Y. GREGORY,
+Petitioner,
+-versus-
+
+JAY BRITNEY BALBIN,
+Respondent.
+
+CASE NO. ST-2026-04
+PETITION FOR QUO WARRANTO, REMOVAL FROM OFFICE, AND DECLARATORY RELIEF
+
+CONSOLIDATED CASE RECORD, EN BANC DECISION, OPINIONS, VOTING RECORD, AND CLERK'S
+CERTIFICATION
+Ponente: Justice Andrea Estomago
+
+DOCUMENT CONTROL AND SCOPE
+This consolidated instrument organizes the pleadings, material procedural history, majority decision, separate opinions, voting record, and promulgation
+record for the fictional Bristevian proceeding identified as Case No. ST-2026-04.
+The document follows the Supreme Tribunal procedure reflected in the Rules of Tribunal, particularly Rules 13–21, 26–36, 51–58, and 62, and the
+Constitution's provisions governing Supreme Tribunal jurisdiction, composition, voting, appointment, and formal confirmation.
+Record-integrity note: This compilation incorporates the positions and text actually supplied in the proceeding. Where a Justice's complete separateopinion text was not supplied, this document records that Justice's vote and the substance of the stated position without presenting a newly invented text
+as the Justice's verbatim opinion. The Clerk's certification is drafted for execution in the fictional case record; an actual signature, date, and docket
+authentication must be entered by the Clerk.
+
+I. NATURE OF THE CASE
+Before the Supreme Tribunal En Banc is a Petition for Quo Warranto, Removal from Office, and Declaratory Relief filed by Smith Y. Gregory against
+Jay Britney Balbin, Chief Justice of the Supreme Tribunal of the Imperial Realm of Bristevia.
+Petitioner challenges Respondent's appointment, alleging that the Souverion appointed Respondent without prior screening and recommendation by the
+Imperial Bar Council (IBC), contrary to Article VIII, Section 16 of the Constitution. Respondent maintains that Article VIII, Sections 2 and 12 vest direct
+appointment authority in the Souverion and dispense with a prior IBC recommendation for Supreme Tribunal appointments.
+The principal controversy concerns the relationship among Article VIII, Sections 2, 12, and 16, together with the independent formal confirmation and
+sealing requirement under Article XIII, Section 2(b).
+
+II. ANTECEDENT FACTS AND PROCEDURAL HISTORY
+Petitioner alleges that Respondent's appointment was constitutionally defective because no IBC screening, recommendation, shortlist, or resolution
+preceded the appointment. Respondent admits that no prior IBC recommendation was obtained but argues that Article VIII, Section 2 expressly provides
+for appointment of the Chief Justice and Associate Justices by the Souverion without an IBC recommendation.
+Respondent further characterized the appointment as an inaugural appointment made upon the establishment of the constitutional order under the 2026
+Constitution. Petitioner answered that the Constitution contains no express inaugural-appointment exception and that the absence of official IBC records
+demonstrates that no recommendation process occurred.
+The Office of the Souverion submitted certified appointment records, including the appointment instrument, oath, assumption record, Official Gazette
+notice, and transmittal documentation. The Office custodian certified that no separate IBC recommendation or shortlist was received before the
+appointment.
+
+
+The IBC Secretary and records custodian certified, following a search of the Council's records, that no meeting, screening proceedings, shortlist,
+resolution, or formal recommendation concerning Respondent's appointment could be located.
+Respondent challenged Petitioner's standing under Rule 13 and voluntarily inhibited from participating pursuant to Rule 62. The inhibition was
+acknowledged, and Respondent was excluded from deliberation and voting.
+The Souverion thereafter stated that formal confirmation would be made pursuant to Article XIII, Section 2(b), and issued an Instrument of Formal
+Confirmation and Sealing for inclusion in the appointment record. The Tribunal's subsequent resolution acknowledged that instrument as part of the case
+record.
+The matter was submitted En Banc after the parties were afforded opportunities to file pleadings, replies, official records, and observations.
+
+III. ISSUES
+1. Whether Petitioner has standing under Rule 13 to institute the present action;
+2. Whether Article VIII, Sections 2 and 12 authorize the Souverion to appoint members of the Supreme Tribunal without prior IBC recommendation;
+3. Whether Article VIII, Section 16 imposes a mandatory IBC recommendation requirement upon appointments to the Supreme Tribunal;
+4. Whether Article XIII, Section 2(b) imposes an independent formal confirmation and sealing requirement;
+5. Whether Respondent's voluntary inhibition under Rule 62 creates an adverse inference; and
+6. Whether Respondent's appointment is invalid solely because no prior IBC recommendation was obtained.
+
+IV. RULING AND REASONS
+A. Petitioner's standing
+Rule 13 permits a person or lawful entity whose right or interest is affected to bring a case before a court with authority over the matter. Citizenship,
+taxpayer status, and voter registration do not automatically confer standing in every constitutional controversy. Here, however, Petitioner presents a
+specific challenge to the lawful constitution of the highest judicial institution of the Realm and alleges a particular constitutional defect in the
+appointment of its Chief Justice. The Tribunal recognizes standing for purposes of resolving this specific controversy, without establishing a general right
+to challenge every public appointment.
+B. The Souverion's appointment authority
+Article VIII, Section 2 provides that the Chief Justice and eight Associate Justices of the Supreme Tribunal shall be appointed by the Souverion without a
+fixed term and IBC recommendation. Article VIII, Section 12 further provides that members of the Supreme Tribunal and other members of the Imperial
+Judiciary shall be appointed directly by the Souverion.
+These provisions establish the Souverion as the constitutional appointing authority for members of the Supreme Tribunal. The authority reflects the
+constitutional structure of the Imperial Realm and the sovereign responsibility entrusted to the Crown to constitute its highest judicial institution. The
+Souverion's wisdom and sovereignty inform this arrangement, but the authority is derived from and limited by the Constitution. Article II, Sections 2 and
+7, and Article XX, Section 1, affirm constitutional supremacy.
+C. Relationship between Sections 2, 12, and 16
+Article VIII, Section 16 establishes the IBC and assigns it the function of screening and recommending at least three qualified nominees for judicial
+vacancies within its constitutional coverage. The Tribunal recognizes the IBC's importance in promoting competence, integrity, probity, and
+independence.
+Sections 2 and 12 specifically govern appointments to the Supreme Tribunal. Section 2 expressly dispenses with an IBC recommendation, while Section
+12 reinforces the Souverion's direct appointment authority. The specific provisions governing Supreme Tribunal appointments prevail over the general
+recommendation process under Section 16.
+This construction does not abolish or diminish the IBC. Its screening and recommendation functions remain applicable to other judicial vacancies within
+its constitutional coverage. The absence of an IBC recommendation therefore does not, by itself, invalidate Respondent's appointment. The result rests on
+the text of Sections 2 and 12 and does not depend upon an implied exception for inaugural appointments.
+D. Formal confirmation and sealing
+Article XIII, Section 2(b) independently requires all appointments to the Supreme Tribunal and Constitutional Commissions to be formally confirmed
+and sealed by the Souverion. This requirement is distinct from IBC screening. The absence of an IBC recommendation does not excuse compliance with
+the formal confirmation and sealing requirement.
+The Tribunal acknowledges the Instrument of Formal Confirmation and Sealing issued by the Souverion pursuant to Article XIII, Section 2(b) as part of
+the official appointment record. The instrument is treated in this consolidated case record as the Souverion's formal act of confirmation and sealing. The
+Clerk's docket entry and authentication particulars are to be completed in the certification and promulgation record.
+E. Chief Justice's role as IBC Chair
+
+
+Article VIII, Section 16 designates the Chief Justice as Chair of the IBC. That position carries institutional responsibilities concerning the screening and
+recommendation of qualified judicial nominees. It does not convert the IBC into a mandatory recommending or confirming authority for appointments to
+the Supreme Tribunal where Sections 2 and 12 establish a distinct appointment mechanism.
+F. Respondent's inhibition
+Rule 62 requires a Justice to abstain where a personal, financial, family, or other serious conflict could reasonably call impartiality into question.
+Respondent's voluntary inhibition is recognized as an act of judicial responsibility. It is not an admission of guilt, wrongdoing, bias, or impropriety.
+Respondent was excluded from deliberation and voting, and no adverse inference shall be drawn from the inhibition.
+
+V. CONSTITUTIONAL CONCLUSION
+Article VIII, Sections 2 and 12 establish a distinct constitutional appointment mechanism for members of the Supreme Tribunal. The Souverion is the
+constitutional appointing authority for those members, without a mandatory prior IBC recommendation. Article VIII, Section 16 continues to govern IBC
+screening and recommendation functions for other judicial vacancies within its constitutional coverage.
+Article XIII, Section 2(b) remains independently applicable. The Tribunal acknowledges the Souverion's Instrument of Formal Confirmation and Sealing
+as part of the official appointment record. The Souverion's appointment authority remains subject to all applicable constitutional qualifications and
+requirements.
+The Tribunal finds no sufficient basis to invalidate Respondent's appointment solely because no prior IBC recommendation was obtained.
+
+VI. DISPOSITIVE PORTION
+WHEREFORE, premises considered, the Supreme Tribunal En Banc:
+7. RECOGNIZES Petitioner's standing under Rule 13 to institute the present constitutional challenge;
+8. DECLARES that Article VIII, Sections 2 and 12 vest in the Souverion the direct constitutional authority to appoint members of the Supreme Tribunal
+without requiring prior IBC recommendation;
+9. DECLARES that Article VIII, Section 16 does not impose a mandatory prior IBC recommendation as a condition precedent to appointments to the
+Supreme Tribunal, without prejudice to its continuing application to other judicial vacancies within its constitutional coverage;
+10. DECLARES that the absence of an IBC recommendation, standing alone, does not invalidate Respondent's appointment as Chief Justice;
+11. RECOGNIZES the formal confirmation and sealing instrument issued by the Souverion pursuant to Article XIII, Section 2(b) as part of the official
+appointment record;
+12. UPHOLDS Respondent's appointment as Chief Justice of the Supreme Tribunal against the specific constitutional challenge raised in this petition;
+13. DENIES the Petition for Quo Warranto and the corresponding prayer for removal from office insofar as they are founded upon the alleged absence of
+prior IBC recommendation; and
+14. RECOGNIZES Respondent's voluntary inhibition under Rule 62 and DIRECTS that no adverse inference of wrongdoing, bias, or impropriety be
+drawn therefrom.
+SO ORDERED.
+
+VII. EN BANC VOTING RECORD
+Justice
+
+Final position
+
+Record
+
+Andrea Estomago
+
+CONCUR
+
+Ronjie Estomago
+
+CONCUR
+
+Joins the majority decision.
+
+Zhuge Liang
+
+CONCUR IN THE RESULT
+
+Separate observations; joins the result.
+
+Niccolo Machiavelli
+
+CONCUR WITH SEPARATE OPINION
+
+Robert Greene
+
+CONCUR
+
+Marcus Aurelius
+
+CONCUR
+
+Gabriel Estomago
+
+CONCUR
+
+Jeaya Brielle Balbin
+
+DISSENT — GRANT IN PART
+
+Ponente; final vote treated as concurrence per the
+Souverion's direction in the proceeding.
+
+Separate opinion addresses formal confirmation and sealing
+under Article XIII, Section 2(b).
+Final concurrence following revision; requested seal crossreference and Rule 62 non-inference notation.
+Joins the majority ruling.
+Joins the majority ruling, subject to the independent Section
+2(b) requirement.
+Does not join denial of quo warranto on the record; separate
+dissent included below.
+
+
+The Chief Justice, Jay Britney Balbin, was inhibited pursuant to Rule 62 and did not participate in deliberation or voting. The voting record reflects seven
+concurrences or concurrences in the result and one dissent among the eight participating Associate Justices.
+Under Article VIII, Section 3(B), and Rule 55, the En Banc decision is reached by the majority of Justices who actually participated in deliberations and
+voted.
+
+VIII. SEPARATE OPINIONS
+A. JUSTICE JEAYA BRIELLE BALBIN — DISSENT
+Final Vote: DISSENT — GRANT in part. I do not join the denial of quo warranto on this record.
+I agree with the Ponente on standing, on inhibition, and on Article XIII, Section 2(b). I dissent on the central holding, and on the disposition that follows
+from it.
+1. Standing and inhibition
+I concur that Petitioner has standing under Rule 13 for this specific challenge. A direct attack on the lawful constitution of this Tribunal is not a
+generalized grievance. Citizenship alone does not confer standing in every case, but a specific allegation that the Chief Justice holds office without a
+constitutionally required process presents a justiciable institutional question.
+I also concur that Respondent's voluntary inhibition under Rule 62 is proper, must be recorded, and creates no adverse inference. A Justice challenged in
+quo warranto cannot sit in judgment on her own title. That is not an admission. It is the minimum requirement of impartial adjudication under Article
+VIII, Section 3(B) and Rule 55.
+2. Sections 2 and 12 do not clearly exempt this appointment from Section 16
+Article VIII, Section 2 states the Tribunal shall consist of a Chief Justice and eight Justices, appointed by the Souverion 'without a fixed term and IBC
+recommendation.' Article VIII, Section 12 states they shall be appointed 'directly' by the Souverion. Article VIII, Section 16 creates the IBC, chaired by
+the Chief Justice, to screen and recommend at least three qualified nominees for judicial vacancies within its coverage.
+The Ponente reads Sections 2 and 12 as a complete exemption. I read them as provisions that can and must be harmonized with Section 16: Sections 2
+and 12 identify the appointing authority and tenure; Section 16 prescribes the screening process that precedes appointment.
+'Directly' does not say 'without screening.' The phrase 'without a fixed term and IBC recommendation' is, at best, compressed and ambiguous. Ambiguity
+should not be resolved to create the only unscreened court in the Realm — and that court happens to be the highest.
+The specific-versus-general canon applies only upon irreconcilable conflict. There is no irreconcilable conflict if the Souverion appoints directly from
+nominees screened and recommended by the IBC. The appointment remains the Souverion's. The IBC does not appoint, confirm, or veto by appointment;
+it screens.
+The admitted facts make the issue unavoidable: the Office of the Souverion certified no IBC recommendation or shortlist was received, and the IBC
+Secretary certified no meeting, screening, shortlist, resolution, or recommendation could be located. This is not a case of a defective recommendation. It
+is a case of no process at all.
+Nor does 'inaugural appointment' cure it. The Constitution contains no express inaugural exception. A new constitutional order is constituted by obeying
+the Constitution, not by suspending its appointment safeguards for its first Chief Justice — who will then chair the very Council that was bypassed.
+3. Article XIII, Section 2(b) is not yet satisfied, and that alone bars final denial
+I concur fully with the requirement that all appointments to the Supreme Tribunal and Constitutional Commissions shall be formally confirmed and
+sealed by the Souverion. That requirement cannot be presumed from a stated intention. A conditional denial is not a judgment. Either the requirement is
+proven on the record and the Tribunal decides, or the case must be held in abeyance, production required, or relief granted for failure to establish lawful
+title.
+In quo warranto, the respondent must show lawful title to the office. An unexecuted, unverified, undocketed confirmation does not show it.
+4. Disposition proposed by the dissent
+I would recognize Petitioner's standing; declare that Section 16 presumptively applies to Supreme Tribunal vacancies absent express exemption and that
+no IBC process occurred here; declare that Article XIII, Section 2(b) compliance is not established on the record considered; grant the petition in part to
+the extent of declaring the appointment constitutionally incomplete; suspend final judgment on removal for a fixed period to allow production and
+verification of a duly executed confirmation and sealing instrument, and a lawful IBC process if the Tribunal adopts my reading of Section 16; and affirm
+that Respondent's inhibition creates no adverse inference.
+I cannot vote to deny removal and declare the absence of IBC recommendation legally irrelevant while the independent sealing requirement remains
+unproven.
+JEAYA BRIELLE BALBIN, J. — DISSENT
+
+
+B. JUSTICE GABRIEL ESTOMAGO — CONCUR
+Final Vote: CONCUR — DENY quo warranto and removal insofar as founded on absence of IBC recommendation, subject to verification under Article
+XIII, Section 2(b).
+1. Standing is narrow, and properly recognized here
+Rule 13 does not make every citizen a roving challenger of every appointment. Standing is recognized here because the petition directly challenges the
+constitutional title of the head of this Tribunal, alleges a specific procedural defect, and seeks a determination only this Tribunal can give. That is a
+sufficient legal interest for this controversy, and for no broader rule.
+2. Sections 2 and 12 are the specific appointment mechanism
+Section 2 provides that the Chief Justice and eight Justices are appointed by the Souverion without a fixed term and IBC recommendation. Section 12
+confirms that appointment is directly by the Souverion. Section 16 establishes the Council to screen and recommend nominees for judicial vacancies
+within its constitutional coverage.
+To require an IBC shortlist as a condition precedent would insert into Section 2 the very requirement Section 2 dispenses with. The admitted absence of
+an IBC meeting, shortlist, or resolution proves the fact Petitioner alleges, but not the legal conclusion Petitioner seeks. No recommendation was required,
+so none being made is not a defect.
+The inaugural character of the appointment reinforces the practical wisdom of the design, but my concurrence does not depend on an implied inaugural
+exception. It depends on the express text.
+3. Section 16 is preserved, not abolished
+The IBC retains screening and recommendation for other judicial vacancies within its coverage. The Chief Justice's chairmanship is an institutional
+responsibility, not a jurisdictional grant to the IBC over Supreme Tribunal appointments.
+4. Article XIII, Section 2(b) remains independent and mandatory
+Direct appointment without IBC recommendation does not exempt an appointment from formal confirmation and sealing. Compliance exists only upon
+the Clerk's receipt, verification of the Souverion's signature and official seal, and entry into the docket, with date and instrument reference completed.
+The absence of an IBC recommendation is not fatal; failure to establish Section 2(b) compliance would prevent proper enrollment and promulgation.
+5. Inhibition
+Respondent's voluntary inhibition under Rule 62 was proper. It is not an admission of wrongdoing or bias, no adverse inference may be drawn, and the
+decision must rest solely on participating Justices.
+For these reasons, I vote to CONCUR in the majority disposition.
+GABRIEL ESTOMAGO, J. — CONCUR
+C. JUSTICE RONJIE ESTOMAGO — CONCURRENCE
+Final Vote: CONCUR.
+I concur in the Revised Proposed Decision of the Ponente, Justice Andrea Estomago. The Ponente correctly harmonized Article VIII, Sections 2, 12, and
+16. Sections 2 and 12 expressly vest in the Souverion the direct authority to appoint members of this Tribunal, specifically without an IBC
+recommendation. Section 16 establishes the Imperial Bar Council and its screening function, but it does not, by its terms, amend or override the particular
+appointment rule for the Supreme Tribunal. The specific governs the general.
+I agree that Article XIII, Section 2(b) is an independent requirement. Formal confirmation and sealing by the Souverion are not replaced by the absence
+of an IBC recommendation. The appointment becomes constitutionally regular only when that solemn formality is actually executed, verified, and
+docketed.
+The Chief Justice's role as Chair of the IBC does not convert the IBC into a mandatory confirming body for appointments to this Court. Respondent's
+voluntary inhibition was an act of judicial responsibility, not an admission of bias, wrongdoing, or invalidity. No adverse inference may arise therefrom.
+The petition for quo warranto and removal must therefore be denied insofar as it rests solely on the absence of an IBC recommendation, subject to due
+verification of the confirmation and sealing requirement.
+RONJIE ESTOMAGO, J. — CONCUR
+D. JUSTICE ZHUGE LIANG — CONCURRING IN THE RESULT
+I concur in the result and in the disposition, with these observations.
+First. The Constitution does not speak with one voice in every sentence; it speaks with a hierarchy of provisions. Article VIII, Section 2 names the
+appointing authority for this Tribunal and expressly dispenses with IBC recommendation. Section 12 repeats that members of the Supreme Tribunal and
+the lower judiciary are appointed directly by the Souverion. Section 16 creates the Council to guard the quality of the Bench. To read Section 16 as
+silently inserting a mandatory gate into Sections 2 and 12 would be to rewrite the Constitution rather than interpret it.
+
+
+Second. The Crown's power is constitutional, not sovereign above the Constitution. The confirmation and sealing under Article XIII, Section 2(b) remind
+us that authority must take form before it may be exercised. A royal will is not enough; the constitutional instrument must be sealed, recorded, and
+proven. The Clerk's verification is therefore not a technicality.
+Third. The Chief Justice chairs the IBC, but that office is a double trust. It commands vigilance over judicial nominees, not dominion over the
+appointment of the Tribunal's own members. Respondent's inhibition under Rule 62 was proper and preserved the appearance of impartiality.
+Fourth. The Tribunal does not hold that an appointment is valid merely because the Crown so declares. The absence of an IBC recommendation is not,
+standing alone, fatal. The appointment must still answer to every other requirement of the Constitution, including qualifications, confirmation, sealing,
+and good faith.
+Thus, I vote to deny the petition for quo warranto, without prejudice to enforcement of Article XIII, Section 2(b), and to recording Respondent's
+inhibition without adverse inference.
+Zhuge Liang, J. — CONCURRING IN THE RESULT
+E. JUSTICE NICCOLO MACHIAVELLI — CONCUR WITH SEPARATE OPINION
+Final Vote: CONCUR WITH SEPARATE OPINION.
+Justice Machiavelli concurs that Article VIII, Sections 2 and 12 establish the Souverion's direct appointment authority for members of the Supreme
+Tribunal without prior IBC recommendation. He separately emphasizes that Article XIII, Section 2(b) requires formal confirmation and sealing and is an
+independent constitutional requirement.
+His separate position requires the official record to establish the Souverion's formal confirmation and seal, and supports recording the Chief Justice's Rule
+62 inhibition without adverse inference. The complete verbatim text of this separate opinion was not reproduced in the materials consolidated here; this
+paragraph records its stated substance and does not purport to be a verbatim opinion.
+NICCOLO MACHIAVELLI, J. — CONCUR WITH SEPARATE OPINION
+F. JUSTICE ROBERT GREENE — CONCURRENCE
+Final Vote: CONCUR.
+Justice Greene records that the revised Part V anchors the appointment rule in Article VIII, Sections 2 and 12; preserves the operation of Article VIII,
+Section 16 for other judicial vacancies; and treats the Souverion's appointment authority as constitutionally bounded under Article II, Sections 2 and 7,
+and Article XX, Section 1.
+He requests that the final enrolled text cross-reference Article XIII, Section 2(b), concerning formal confirmation and sealing, and that the record state
+that the Chief Justice's non-participation under Rule 62 carries no adverse inference. He confirms that these matters are ministerial notations and do not
+hold his concurrence.
+ROBERT GREENE, J. — CONCUR
+G. JUSTICE MARCUS AURELIUS — CONCURRENCE
+Final Vote: CONCUR.
+Justice Marcus Aurelius concurs in the majority interpretation that Article VIII, Sections 2 and 12 establish the Souverion's direct appointment authority,
+while Article VIII, Section 16 retains its screening and recommendation function for other judicial vacancies within its coverage. His concurrence is
+subject to the Constitution's independent requirements, including formal confirmation and sealing under Article XIII, Section 2(b).
+MARCUS AURELIUS, J. — CONCUR
+
+IX. FINAL EN BANC VOTE
+Participating Justice
+
+Vote
+
+Andrea Estomago, Ponente
+
+CONCUR
+
+Ronjie Estomago
+
+CONCUR
+
+Zhuge Liang
+
+CONCUR IN THE RESULT
+
+Niccolo Machiavelli
+
+CONCUR WITH SEPARATE OPINION
+
+Robert Greene
+
+CONCUR
+
+Marcus Aurelius
+
+CONCUR
+
+Gabriel Estomago
+
+CONCUR
+
+Jeaya Brielle Balbin
+
+DISSENT — GRANT IN PART
+
+
+Result: Seven participating Justices concur in the judgment or result; one Justice dissents. The Chief Justice is inhibited and excluded from the vote. The
+En Banc decision is supported by the majority required under Article VIII, Section 3(B), and Rule 55.
+
+X. CLERK'S ACKNOWLEDGMENT AND CERTIFICATION
+The Clerk acknowledges for docket purposes the Souverion's Instrument of Formal Confirmation and Sealing issued pursuant to Article XIII, Section
+2(b), as transmitted for inclusion in Case No. ST-2026-04. The instrument shall be retained with the official appointment and case records.
+The Clerk further certifies, upon execution of this certification and completion of the docket particulars below, that the final En Banc decision was
+transmitted by the Ponente following approval; that the participating votes are recorded above; that the separate concurring and dissenting opinions are
+attached; and that the decision is authenticated, entered in the Tribunal's records, and released in accordance with Rule 54F.
+This certification is the form of the Clerk's official record. The Clerk must complete the actual date, instrument reference, signature, and authentication
+particulars; this document does not itself create a signature or substitute for the Clerk's execution.
+Docket particulars
+
+Entry
+
+Date confirmation instrument received
+
+________________________________
+
+Instrument reference / number
+
+________________________________
+
+Signature and official seal verified by
+
+________________________________
+
+Date final decision received from Ponente
+
+________________________________
+
+Date of promulgation
+
+________________________________
+
+Official record / book / docket entry
+
+________________________________
+
+CERTIFIED BY:
+________________________________________
+CLERK OF THE SUPREME TRIBUNAL
+Date: _________________________________
+Official authentication: _________________________________
+
+XI. PROMULGATION, SERVICE, AND FINALITY
+Upon completion of the Clerk's execution and authentication particulars, the decision shall be furnished to the parties under Rule 54G. The doctrine
+established by the judgment shall be included in the official reports or other official publication of the Supreme Tribunal.
+Under Rule 58, a final decision of the Supreme Tribunal is conclusive within the Bristevian judicial system. No motion for reconsideration or further
+appeal shall be allowed before the Supreme Tribunal. The specific orders bind the parties under Rule 61, and the doctrine shall guide and bind courts in
+later cases as provided by Rule 59.
+SO ORDERED.
+
+SUPPLEMENTAL EN BANC POLL AND PONENTE'S FINAL DIRECTIONS
+A. CHAMBER DIALOGUE — FINAL EN BANC POLL
+Justice Andrea Estomago (Ponente): “The full revised proposed decision in Case No. ST-2026-04 is now before us En Banc. The Chief Justice remains
+inhibited under Rule 62, leaving eight participating Justices. Let us take the final roll on the entire Decision.”
+Justice Niccolo Machiavelli: “Concur with Separate Opinion. The text harmonizes Sections 2, 12, and 16 without surrendering the independent seal
+requirement under Article XIII, Section 2(b).”
+Justice Robert Greene: “Concur. My prior revision notes on the seal cross-reference and Rule 62 non-inference are properly reflected.”
+Justice Marcus Aurelius: “Concur. Let the record show adherence to the written Constitution and restraint in judgment.”
+Clerk of the Supreme Tribunal: “Noted for the En Banc Voting Record, Your Honors.”
+B. FINAL VOTING POSITIONS — REPRESENTED JUSTICES
+Justice
+
+Final Vote
+
+Niccolo Machiavelli
+
+CONCUR WITH SEPARATE OPINION
+
+Record Note
+Separate opinion attached addressing Article XIII,
+Section 2(b) confirmation and seal mechanics.
+
+
+Robert Greene
+
+CONCUR
+
+Marcus Aurelius
+
+CONCUR
+
+Reflects prior revision requirements concerning
+the seal reference and Rule 62 non-inference.
+Joins the majority ruling and dispositive
+paragraphs 1–8.
+
+Chief Justice Jay Britney Balbin: INHIBITED pursuant to Rule 62; excluded from deliberation and voting.
+C. PONENTE'S DIRECTIONS FOLLOWING FINAL VOTING
+JUSTICE ANDREA ESTOMAGO — PONENTE
+The Revised Proposed Decision is accepted for final En Banc voting with the foregoing concurrences recorded. The Clerk is directed to:
+15. Enter the votes of Justice Ronjie Estomago and Justice Zhuge Liang as CONCUR and CONCURRING IN THE RESULT, respectively;
+16. Keep the case docket open only for the actual receipt, verification, and docketing of the formal confirmation and sealing instrument under Article
+XIII, Section 2(b);
+17. Record Chief Justice Jay Britney Balbin’s voluntary inhibition under Rule 62, with the note that the same is not an admission and shall not give rise
+to any adverse inference;
+18. Promulgate the Decision only upon completion of the required En Banc concurrence and, where the Dispositive Paragraph so requires, upon
+verification of the confirmation and sealing instrument.
+SO ORDERED.
+D. RECORD OF THE COMPLETE MATERIALS SUPPLIED
+This supplemental section preserves the final En Banc poll dialogue and the Ponente's directions exactly as supplied for incorporation into the
+consolidated case record. The substantive separate opinions of Justice Jeaya Brielle Balbin and Justice Gabriel Estomago, and the concurrence texts of
+Justices Ronjie Estomago and Zhuge Liang, appear in Section VIII above. The voting positions and separate-opinion summaries for Justices Niccolo
+Machiavelli, Robert Greene, and Marcus Aurelius are supplemented by the verbatim chamber statements and final voting table in this section.
+For avoidance of doubt, the final poll dialogue records the votes of Niccolo Machiavelli, Robert Greene, and Marcus Aurelius. The full text of Niccolo
+Machiavelli's separate opinion was not reproduced in the supplied dialogue; the case record preserves the stated subject and his final vote without
+fabricating additional language.
+
+IMPERIAL REALM OF BRISTEVIA​
+SUPREME TRIBUNAL​
+EN BANC
+CASE NO. ST-2026-04
+
+FINAL JUDGMENT AND RESOLUTION OF PROMULGATION
+SMITH Y. GREGORY,​
+Petitioner,​
+​
+-versus-​
+​
+CHIEF JUSTICE JAY BRITNEY BALBIN,​
+Respondent.
+
+I. FINAL EN BANC DETERMINATION
+The Supreme Tribunal, sitting En Banc, resolves the Petition for Quo Warranto, Removal from Office, and Declaratory Relief on the record submitted by
+the parties, the Office of the Souverion, and the Imperial Bar Council. Chief Justice Jay Britney Balbin did not participate, having voluntarily inhibited
+under Rule 62 of the Rules of Tribunal.
+The Court records seven votes in favor of the judgment and one dissent among the eight participating Associate Justices: Andrea Estomago (Ponente),
+Ronjie Estomago, Zhuge Liang (concurring in the result), Niccolo Machiavelli (concurring with separate opinion), Robert Greene, Marcus Aurelius, and
+Gabriel Estomago concur; Jeaya Brielle Balbin dissents and would grant the petition in part. The inhibited Chief Justice is excluded from the count.
+
+II. CONTROLLING CONSTITUTIONAL CONSTRUCTION
+Article VIII, Sections 2 and 12 of the Constitution govern appointment to the Supreme Tribunal. They vest the appointment of Supreme Tribunal
+members directly in the Souverion and expressly provide that such appointment does not require an Imperial Bar Council recommendation. Article VIII,
+
+
+Section 16 retains its screening and recommendatory function for other judicial vacancies within its proper constitutional scope; it does not displace the
+specific appointment mechanism established for the Supreme Tribunal.
+The Souverion's appointment authority derives from the Constitution and the sovereign authority recognized by it. That authority is not above the
+Constitution and remains subject to its express limitations, including the requirements of competence, integrity, probity, and independence and the formal
+confirmation and sealing requirement in Article XIII, Section 2(b).
+The absence of an IBC screening, shortlist, or recommendation therefore does not, by itself, invalidate the respondent's appointment as Chief Justice. The
+Court rejects the petitioner's contrary construction.
+
+III. RULING ON THE ISSUES
+19. Standing. The petitioner is permitted to pursue the narrowly framed challenge to the respondent's title to public judicial office, as resolved in the
+majority opinion.
+20. IBC recommendation. An IBC recommendation is not a condition precedent to appointment of a member of the Supreme Tribunal under Article
+VIII, Sections 2 and 12.
+21. Inaugural appointment. The result rests on the text and structure of the Constitution, not on a freestanding implied exception for inaugural
+appointments.
+22. Article XIII, Section 2(b). The formal confirmation and sealing requirement remains independently applicable and must be reflected in the official
+appointment record.
+23. Inhibition. The Chief Justice's voluntary inhibition is recorded under Rule 62. It is not an admission of wrongdoing, bias, or invalidity and gives rise
+to no adverse inference.
+24. Prior judicial acts. The validity of the respondent's appointment does not, without a properly presented and adjudicated challenge, automatically
+invalidate prior judicial acts.
+
+IV. DISPOSITIVE PORTION
+WHEREFORE, the Petition for Quo Warranto, Removal from Office, and Declaratory Relief in Case No. ST-2026-04 is hereby DENIED insofar as it is
+founded on the absence of an Imperial Bar Council recommendation for the respondent's appointment as Chief Justice of the Supreme Tribunal.
+The Court DECLARES that, under Article VIII, Sections 2 and 12 of the Constitution, the Souverion appoints members of the Supreme Tribunal directly
+and without a mandatory IBC recommendation. Article VIII, Section 16 remains operative for other judicial vacancies within its scope.
+The Court further DECLARES that Article XIII, Section 2(b)'s formal confirmation and sealing requirement is independent and must be reflected in the
+official record. The Clerk shall maintain the confirmation-and-seal instrument with the appointment record and note its verification and docket entry. No
+ruling in this judgment dispenses with that constitutional formality.
+The Chief Justice's inhibition under Rule 62 is NOTED, without adverse inference. The respondent is not removed from office on the ground asserted in
+this petition.
+SO ORDERED.
+
+V. PROMULGATION AND CLERK'S RECORD
+For purposes of the Bristevian proceeding and this consolidated case record, the foregoing judgment is designated FINAL and ready for promulgation.
+The Clerk shall enter the judgment in the official docket, record the promulgation date, authenticate the official copy, furnish the parties, and preserve the
+confirmation-and-seal instrument with the appointment record, consistently with Rules 54F and 54G.
+Promulgation date: 21 December 2026
+Docket entry: Case No. ST-2026-04 — Final Judgment and Resolution of Promulgation
+Clerk's certification (form of record): The undersigned Clerk certifies that this Final Judgment and Resolution of Promulgation is entered in the case
+record and that the official copy is to be authenticated and furnished in accordance with the Rules of Tribunal. The Clerk's actual signature and official
+seal are to be affixed to the official court copy.
+​
+________________________________________​
+CLERK OF THE SUPREME TRIBUNAL
+Official seal: ______________________________
+
+VI. FINALITY
+
+
+Pursuant to Rule 58, a final decision of the Supreme Tribunal is conclusive within the Bristevian judicial system and is not subject to a motion for
+reconsideration or further appeal before the Supreme Tribunal. The case is marked CLOSED in the consolidated record, subject only to completion of
+ministerial authentication, docketing, and service by the Clerk.
+CASE NO. ST-2026-04 • OFFICIAL CASE RECORD
+</pre>
+
+<pre class="law" hidden data-no="Case No. ST-2026-5" data-title="Kiamba v. Imperial Government" data-status="">
+SUPREME TRIBUNAL OF THE IMPERIAL REALM OF BRISTEVIA
+EN BANC
+CASE NO. ST-2026-5
+
+ZION V. KIAMBA,
+Petitioner,
+- versus THE IMPERIAL GOVERNMENT, OFFICE OF THE SOUVERION,
+AND OFFICE OF THE SOUVERIA,
+Respondents.
+
+FINAL DECISION AND CONSOLIDATED EN BANC OPINIONS
+Ponente: Justice Niccolo Machiavelli
+
+For the official case record. The promulgation date and Clerk’s authentication fields are intentionally left
+blank for completion by the Clerk.
+
+I. NATURE OF THE CASE
+This is a petition principally seeking to invalidate Royal Decree No. 2026-04, insofar as it designates the
+Souveria to exercise the constitutional power of approving legislation and granting Royal Assent during the
+Souverion’s declared thirty-day leave. The petition further seeks to prohibit implementation of the
+challenged designation and to determine the legal consequences of any legislation approved solely by the
+Souveria pursuant to the Decree.
+The central constitutional question is whether the Souverion may, through a Royal Decree, transfer or
+temporarily confer upon the Souveria the power to grant Royal Assent to legislation. The Tribunal resolves
+that question in the negative.
+The Souverion’s declared leave is not, by itself, unconstitutional. However, the designation of another
+person to exercise the Souverion’s constitutionally assigned power of Royal Assent is invalid.
+
+II. ANTECEDENTS AND PROCEDURAL
+HISTORY
+
+
+Petitioner Zion V. Kiamba commenced this proceeding questioning the constitutional validity of Royal
+Decree No. 2026-04. The petition alleged that the Souverion declared a thirty-day leave and designated the
+Souveria to approve legislation and grant Royal Assent during that period.
+The Tribunal directed the parties to address jurisdiction, standing, the existence and contents of the
+challenged Decree, and the factual basis for the requested relief.
+The Chief Justice, Jay Britney Balbin, disclosed her separate position as Souveria, an office directly named
+among the respondents. She voluntarily inhibited herself from all deliberations, voting, and substantive
+proceedings in this case pursuant to Rule 62 of the Official Rules of Tribunal. The remaining eight
+Associate Justices proceeded with the En Banc proceedings.
+The Office of the Solicitor General, through Solicitor General Harvey Specter, filed its consolidated
+response. It acknowledged that the constitutional power of Royal Assent belongs to the Souverion but
+maintained that the challenged arrangement was intended as temporary administrative or ceremonial
+coordination rather than an alienation of sovereign authority. The petitioner filed a Reply disputing that
+characterization.
+The Solicitor General subsequently filed a Rejoinder and Compliance Manifestation, together with
+certifications concerning the records available in its custody. The petitioner thereafter submitted
+Supplemental Observations requesting direct certifications from the Office of the Souverion and the Office
+of the Souveria.
+Upon the Tribunal’s direction, both offices submitted certifications. The Office of the Souverion certified that
+the Souverion personally issued and signed Royal Decree No. 2026-04; declared a thirty-day leave;
+designated the Souveria to act and exercise the power to approve legislation and grant Royal Assent;
+transmitted the Decree to the Office of the Souveria before the leave; and retained the original, with a
+certified copy held by the Office of the Souveria.
+The Office of the Souveria separately certified that it received the transmitted copy, relied upon it as the
+operative instrument, stood ready and exercised Royal Assent where bills were presented during the
+relevant period, and holds a certified duplicate and the corresponding transmittal record.
+The certifications establish the issuance, transmission, receipt, reliance upon, and actual exercise of
+authority under the challenged Decree. The parties were afforded a meaningful opportunity to present their
+positions and supporting materials. The Solicitor General requested resolution on the written record. The
+Tribunal finds an oral hearing unnecessary to resolve the principal constitutional issue.
+
+III. THE EVIDENTIARY RECORD AND THE
+ABSENCE OF THE COMPLETE TEXT OF THE
+DECREE
+The Tribunal acknowledges that the complete text of the executed Royal Decree No. 2026-04 has not been
+reproduced in the materials submitted for deliberation. That omission is a limitation of the documentary
+record and must not be concealed or treated as though the complete instrument had been physically
+examined by every participating Justice.
+Nevertheless, the absence of the complete instrument does not automatically prevent resolution of the
+narrow constitutional question presented. The two offices with direct custody or knowledge of the
+instrument independently certified its material operative contents. The Office of the Souverion admitted its
+
+
+issuance and described its operative designation. The Office of the Souveria confirmed receipt, reliance,
+and actual exercise under that designation.
+Neither office has denied the material description of the Decree. The respondents had an opportunity to
+contest the petitioner’s allegations and clarify the legal and factual basis of the arrangement. The Tribunal
+is satisfied that the material facts necessary to resolve the question of constitutional delegation have been
+sufficiently established.
+Rules 26, 29, and 31 require a fair opportunity to be heard and permit consideration of relevant and reliable
+documentary material. They do not require the Tribunal to disregard competent official certifications merely
+because the original instrument has not been reproduced in the deliberative record.
+The Tribunal declines to delay resolution solely to obtain another copy of an instrument whose material
+operative contents have been officially acknowledged by the offices directly concerned. This determination
+is limited to the constitutional question before the Tribunal and does not constitute a finding that every
+possible provision of the Decree has been examined or adjudicated.
+The Office of the Souverion and the Office of the Souveria shall preserve their respective copies and
+related records. A certified copy shall be furnished to the Clerk of the Supreme Tribunal for incorporation
+into the permanent case record within fifteen (15) days from receipt of this Decision. This requirement shall
+not suspend or postpone promulgation.
+
+IV. ISSUES
+1. Whether the Supreme Tribunal has jurisdiction over the petition;
+2. Whether the petitioner has sufficient standing;
+3. Whether the power to grant Royal Assent is constitutionally vested in the Souverion;
+4. Whether the Souverion may delegate or temporarily transfer that power to the Souveria through a
+Royal Decree;
+5. Whether the Souverion’s declared leave creates a constitutional vacancy or implied regency;
+6. Whether Articles II and VII permit the challenged designation;
+7. Whether the invalid portion of the Decree may be severed from the valid declaration of leave;
+8. What legal consequences follow for legislation approved solely by the Souveria under the
+challenged arrangement;
+9. Whether good-faith reliance and administrative acts require separate protection; and
+10. Whether the eight non-inhibited Associate Justices may validly constitute the participating En Banc
+Tribunal.
+
+V. DISCUSSION
+
+
+A. The Supreme Tribunal has jurisdiction over the constitutional
+controversy.
+Article VII, Section 3 provides that the Souverion’s royal acts remain subject to the Constitution and review
+by the Supreme Tribunal. Article VIII, Section 4 vests judicial power in the Tribunal, including the authority
+to settle controversies involving rights and determine whether acts of government conform to the
+Constitution. Article VIII, Section 5(A) expressly recognizes the Tribunal’s original jurisdiction over petitions
+for prohibition and other specified extraordinary remedies. The petition, insofar as it seeks prohibition
+against implementation of the challenged designation, presents a matter within the Tribunal’s constitutional
+jurisdiction. The Tribunal does not treat the petition as an unrestricted proceeding to invalidate every
+legislative measure that may have been affected by the Decree.
+
+B. The petitioner has sufficient standing.
+Under Rule 13, a person bringing a case must establish a genuine interest in the controversy and must not
+use judicial proceedings merely to obtain an abstract opinion. The petitioner asserts citizenship and voter
+status and challenges a governmental arrangement that purportedly changes the constitutional process by
+which legislation becomes law. The Tribunal finds the petitioner’s interest sufficient for the limited
+constitutional challenge presented. This ruling does not adopt an unrestricted rule allowing every person to
+litigate every governmental disagreement without a genuine legal interest.
+
+C. Royal Assent is constitutionally assigned to the Souverion.
+Article VI, Section 7(D) establishes the process by which a bill passed by both Houses is presented to the
+Souverion for approval or veto. Article VI, Section 8(g) likewise provides for transmission of an enrolled bill
+to the Souverion for approval. Article VII, Section 3 expressly identifies the granting of Royal Assent to
+legislation among the powers exercised by the Souverion. The Constitution assigns the act of granting
+Royal Assent to the Souverion. The constitutional procedure is therefore personal to the office of the
+Souverion, unless the Constitution itself provides otherwise. No provision identified by the respondents
+expressly authorizes transfer of that constitutional function to the Souveria through a Royal Decree.
+
+D. The challenged designation constitutes an impermissible
+delegation of Royal Assent.
+The government may organize its internal operations and authorize appropriate officials to assist in the
+preparation, routing, custody, transmission, and ceremonial presentation of legislative instruments.
+Administrative assistance is not equivalent to exercise of the constitutional power itself. An officer may
+prepare or transmit a bill, maintain custody of legislative records, coordinate administrative processes, or
+perform ceremonial functions. An officer may not, without constitutional authority, make the final decision
+granting or withholding Royal Assent in place of the Souverion. The certifications establish that the
+Souveria relied upon the Decree and exercised Royal Assent where bills were presented. The arrangement
+therefore went beyond administrative coordination. Its temporary nature does not cure the constitutional
+defect.
+
+E. The Souverion’s leave does not create a vacancy or an
+implied regency.
+
+
+The Constitution does not provide that a temporary personal leave automatically creates a vacancy in the
+office of the Souverion. Nor does it expressly establish an automatic regency in favor of the Souveria
+whenever the Souverion is absent, unavailable, or on leave. A temporary absence must not be confused
+with constitutional incapacity, abdication, death, removal, or a vacancy governed by a specific constitutional
+provision. The declaration of a thirty-day leave is not, by itself, invalid. The invalidity arises from the
+separate designation authorizing the Souveria to exercise Royal Assent.
+
+F. Articles II and XX must be harmonized.
+Article II, Section 2 describes the authority of the Souverion as absolute and indivisible, while expressly
+subjecting that authority to the limitations of the Constitution. It further requires royal decrees to conform to
+law. Article II, Section 3 describes the Souverion and the Constitution as equal pillars of sovereignty. These
+provisions must be read with Article XX, Section 1, which declares the Constitution the supreme law and
+renders inconsistent laws, decrees, orders, and acts null and void. The Souverion remains the supreme
+constitutional monarch within the structure established by the Constitution; constitutional limitations define
+the legal boundaries within which royal authority is exercised. Article II, Section 3 cannot authorize a Royal
+Decree to override an express constitutional assignment of power. Article XVI establishes the prescribed
+procedure for constitutional amendments. A Royal Decree is not a substitute for that procedure.
+
+G. The Preamble does not independently confer the power of
+Royal Assent upon the Souveria.
+References to the Souverion and Souveria in the Preamble do not establish an independent constitutional
+power in the Souveria to grant Royal Assent. The Preamble may guide interpretation, but it cannot create a
+substantive power that the operative provisions do not confer. Article VII, Section 3 controls.
+
+H. Sovereign Act No. 003 does not authorize the delegation.
+Sovereign Act No. 003 establishes a limited and conditional reception of Philippine legal authorities when a
+genuine gap exists in Bristevian law. Its hierarchy places the Constitution first, followed by valid Bristevian
+laws and Sovereign Acts, with received Philippine authorities in a supplementary position. Silence alone
+does not automatically constitute a legal gap. The constitutional question is adequately resolved by Articles
+VI, VII, and XX. No genuine legal gap requires resort to supplementary Philippine law.
+
+I. The valid declaration of leave is severable from the invalid
+designation.
+The Decree contains two materially distinct operative arrangements as established by the official
+certifications: the declaration of a thirty-day leave and the designation of the Souveria to approve legislation
+and grant Royal Assent during that leave. The first does not necessarily depend upon the second. The
+Tribunal preserves the declaration of leave while invalidating the designation. This ruling is confined to the
+operative provisions established by the certifications and does not adjudicate unproduced provisions
+unrelated to the constitutional delegation.
+
+J. Bills approved solely by the Souveria under the invalid
+designation did not receive Royal Assent from the
+constitutionally designated officer.
+
+
+A bill approved solely by the Souveria pursuant to the challenged Decree cannot be treated as having
+received Royal Assent from the Souverion. This does not mean every such bill is automatically and
+permanently incapable of becoming law. A bill may become law if it subsequently completes the
+constitutionally required process, including personal approval by the Souverion or a valid legislative
+override under Article VI, Section 7(D). The Tribunal will not declare unnamed enactments void in this
+proceeding. The Solicitor General shall submit within fifteen (15) days a list of enactments, if any, presented
+to or approved by the Souveria under the Decree. For each enactment, the submission shall state its title or
+identifying number; date of presentation; date of purported approval or assent; whether the Souverion
+subsequently granted Royal Assent; whether the Assembly invoked the override procedure; and whether
+the enactment was published, implemented, or relied upon by a government office. If none can be identified
+after reasonable review, the Solicitor General shall certify that result and describe the records reviewed.
+This disclosure is not a condition precedent to validity, finality, or promulgation. Failure to submit the list or
+certification shall be reported to the Tribunal for appropriate enforcement. Omission from the list does not
+establish valid Royal Assent; any subsequent claim concerning an omitted enactment must be proved in
+proceedings where affected parties may be heard.
+
+K. Good-faith reliance and the rights of affected persons must
+be considered in appropriate proceedings.
+Persons, public officers, and institutions may have acted in good faith while relying upon the Decree or
+measures believed to have been validly approved under it. Invalidity of the delegation does not
+automatically establish that every reliance act was fraudulent, unlawful, or punishable. Good faith, however,
+cannot validate an unconstitutional transfer of Royal Assent. In subsequent proceedings, affected persons
+must be heard; the competent authority must determine whether the enactment completed the
+constitutional process; evidence of good-faith reliance, official conduct, and vested rights may be
+considered; no person shall be subjected to a penalty solely on the assumption that an enactment received
+valid Royal Assent when that basis is genuinely disputed; and any protection or remedy must be grounded
+in applicable Bristevian law and the facts. Nothing in this Decision creates a new offense, penalty, or
+automatic immunity. Questions concerning particular acts, transactions, and enactments are reserved for
+proceedings in which affected persons and necessary parties may be heard.
+
+L. Ministerial and administrative assistance remain permissible.
+This Decision does not prohibit the Souveria or any duly authorized official from performing lawful
+ministerial or administrative functions. Receiving or transmitting legislative documents, maintaining custody
+of bills and records, preparing documents for the Souverion’s consideration, coordinating presentation,
+performing ceremonial functions, and providing administrative assistance remain permissible. No such
+assistance may substitute another person’s decision for the Souverion’s constitutionally required act of
+granting Royal Assent.
+
+M. The eight non-inhibited Associate Justices validly deliberated
+and voted En Banc.
+Article VIII, Section 2 establishes the Tribunal as eight Associate Justices and one Chief Justice. Article
+VIII, Section 3(B) provides that an En Banc decision is determined by the majority of Justices who actually
+participated in deliberations and voted. Rule 62 prohibits participation where a serious conflict could
+reasonably call impartiality into question. The Chief Justice voluntarily inhibited herself because of her
+separate position as Souveria, an office named among the respondents. The remaining eight Associate
+Justices constituted the participating En Banc body. Seven voted to concur without modification and one
+
+
+voted to concur with modifications. No Justice dissented from the principal constitutional result. The
+required majority was obtained.
+
+VI. DISPOSITION
+WHEREFORE, premises considered, the petition is GRANTED IN PART.
+11. The declaration of a thirty-day leave by the Souverion under Royal Decree No. 2026-04 is UPHELD,
+insofar as the declaration of leave is distinct from the invalid delegation of constitutional authority.
+12. The portion of Royal Decree No. 2026-04 designating the Souveria to approve legislation and grant
+Royal Assent in place of the Souverion is DECLARED NULL AND VOID, for being inconsistent with
+Articles VI, VII, and XX of the Constitution of Bristevia.
+13. The respondents, including the Office of the Souverion and the Office of the Souveria, are
+PERMANENTLY ENJOINED from implementing or giving effect to the invalid designation as
+authority for the Souveria to exercise the Souverion’s constitutional power of Royal Assent.
+14. A bill approved solely by the Souveria pursuant to the invalid designation shall not be deemed to
+have received Royal Assent from the Souverion. Such a bill may become law only upon completion
+of the constitutionally prescribed process, including personal approval by the Souverion or a valid
+legislative override under Article VI, Section 7(D).
+15. The Solicitor General is DIRECTED to submit, within fifteen (15) days from receipt of this Decision,
+the list or certification described in Part V(J), identifying enactments, if any, presented to or
+approved by the Souveria under Royal Decree No. 2026-04.
+16. The Office of the Souverion and the Office of the Souveria are DIRECTED to preserve their
+respective copies of Royal Decree No. 2026-04 and the related transmittal records. Each office shall
+furnish a certified copy of the Decree and available transmittal records to the Clerk of the Supreme
+Tribunal within fifteen (15) days from receipt of this Decision, for incorporation into the permanent
+case record. This requirement shall not suspend promulgation or the finality of this Decision.
+17. The Tribunal DECLINES to invalidate unnamed enactments, declare all acts performed in reliance
+upon the Decree void, or grant blanket immunity or blanket suspension of penalties. Questions
+concerning particular enactments, transactions, reliance, and affected rights are RESERVED for
+appropriate proceedings in which the necessary parties may be heard.
+18. The Tribunal CLARIFIES that lawful ministerial, administrative, custodial, routing, and ceremonial
+assistance in the legislative process remains permissible, provided that no person substitutes their
+own decision for the Souverion’s constitutionally required grant of Royal Assent.
+All other reliefs inconsistent with this Decision are DENIED.
+
+SO ORDERED.
+
+VII. OFFICIAL VOTING RECORD
+Participating Justice
+
+Recorded Vote
+
+
+Andrea Estomago
+
+CONCUR
+
+Ronjie Estomago
+
+CONCUR
+
+Jeaya Brielle Balbin
+
+CONCUR WITH MODIFICATIONS
+
+Gabriel Estomago
+
+CONCUR
+
+Marcus Aurelius
+
+CONCUR
+
+Zhuge Liang
+
+CONCUR
+
+Robert Greene
+
+CONCUR
+
+Niccolo Machiavelli
+
+CONCUR
+
+Result: Eight (8) votes supporting the principal constitutional judgment; zero (0) dissenting votes. Justice
+Jeaya Brielle Balbin’s vote is recorded as a concurrence with modifications. Her separate opinion forms
+part of this official decision. The Chief Justice did not participate due to voluntary inhibition under Rule 62.
+
+VIII. PONENTE
+NICCOLO MACHIAVELLI
+Associate Justice — Ponente
+
+IX. PROMULGATION CERTIFICATION
+The Clerk of the Supreme Tribunal certifies that this Decision reflects the judgment approved by the
+participating En Banc Justices under Article VIII, Section 3(B), and Rules 54E and 55 of the Official Rules of
+Tribunal.
+19. Authenticate the official copy;
+20. Record the date of promulgation;
+21. Enter the Decision in the permanent records of the Supreme Tribunal;
+22. Attach the participating Justices’ written votes and separate opinions;
+23. Furnish copies to the parties; and
+
+
+24. Record the dates of service.
+Date of promulgation: ____________________
+Clerk of the Supreme Tribunal
+Imperial Realm of Bristevia
+</pre>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+/* Each <pre class="law"> becomes one portal and one section */
+const laws=[...document.querySelectorAll("pre.law")].map(e=>{
+ const t=e.textContent.replace(/^\s*\n|\s+$/g,"");
+ return {...e.dataset, text:t.trim()==="PASTE HERE"?"Text not yet added.":t};
+});
+let hits=[],at=0;
+function render(term){
+ const re=term&&new RegExp("("+term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+")+")","gi");
+ const mark=s=>re?s.split(re).map((x,i)=>i%2?`<mark>${esc(x)}</mark>`:esc(x)).join(""):esc(s);
+ $("text").innerHTML=laws.map((l,n)=>`<article id="a${n}"><h2>${mark(l.no+" – "+l.title)}</h2>${l.status?`<p class="head">⚠ ${mark(l.status)}</p>`:""}<p style="white-space:pre-wrap">${mark(l.text)}</p><button class="btn dl" data-n="${n}">⬇ Download</button></article>`).join("");
+ document.querySelectorAll("#bench h3,#bench blockquote").forEach(e=>{e.dataset.t??=e.textContent;e.innerHTML=mark(e.dataset.t);});
+ hits=[...document.querySelectorAll("main mark")];
+}
+function jump(n){
+ if(!hits.length){$("count").textContent=$("q").value.trim()?"0 found":"";return;}
+ hits[at]?.classList.remove("now");
+ at=(n+hits.length)%hits.length;
+ hits[at].classList.add("now");
+ hits[at].scrollIntoView({block:"center"});
+ $("count").textContent=`${at+1} of ${hits.length}`;
+}
+render("");
+$("portals").innerHTML=laws.map((l,n)=>`<a href="#a${n}"><b>${esc(l.no)}</b>${esc(l.title)}</a>`).join("");
+
+let timer;
+$("q").oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>{const t=$("q").value.trim();render(t.length>1?t:"");at=0;jump(0);},350);};
+$("q").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();jump(at+(e.shiftKey?-1:1));}};
+$("next").onclick=()=>jump(at+1);
+$("prev").onclick=()=>jump(at-1);
+
+/* Flag, particles, clock, back to top */
+for(let i=0;i<40;i++){const s=document.createElement("span");s.style.cssText=`left:${i*2.5}%;width:2.5%;background-size:4000% 100%;background-position:${i*100/39}% 0;--a:${1+i*.22}px;animation-delay:${-4+i*.07}s`;$("flag").append(s);}
+for(let i=0;i<18;i++){const p=document.createElement("i");p.style.cssText=`left:${Math.random()*100}%;animation-duration:${9+Math.random()*9}s;animation-delay:${Math.random()*8}s`;document.querySelector(".hero").append(p);}
+const tick=()=>$("clock").textContent=new Date().toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",second:"2-digit"});
+tick();setInterval(tick,1000);
+addEventListener("scroll",()=>$("top").classList.toggle("show",scrollY>500));
+$("top").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+/* Pictures: finds .jpg, .jpeg or .png */
+document.querySelectorAll("img[data-src]").forEach(img=>{
+ const ext=[".jpg",".jpeg",".png",".JPG",".JPEG",".PNG"]; let i=0;
+ img.onerror=()=>{if(++i<ext.length) img.src=img.dataset.src+ext[i];};
+ img.src=img.dataset.src+ext[0];
+});
+/* Download a ruling */
+$("text").addEventListener("click",e=>{
+ const b=e.target.closest(".dl"); if(!b) return;
+ const l=laws[b.dataset.n], a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([l.no+" - "+l.title+"\n\n"+l.text],{type:"text/plain;charset=utf-8"}));
+ a.download=l.no.replace(/[^\w-]+/g,"_")+".txt"; a.click();
+});
+</script>
+</body>
+</html>
